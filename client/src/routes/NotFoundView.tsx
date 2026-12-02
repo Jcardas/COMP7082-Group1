@@ -10,9 +10,9 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ message, modpackId }
   const navigate = useNavigate();
 
   return (
-    <div className="mx-auto max-w-lg border border-neutral-800 bg-neutral-950 p-6 text-center text-sm text-neutral-200 space-y-4">
-      <h1 className="text-xl font-bold text-white">404 — Page Not Found</h1>
-      <p className="text-xs text-neutral-400">
+    <div className="mx-auto max-w-lg rounded-2xl border border-[#24304A] bg-[#161D2F] p-8 text-center text-sm text-[#F8FAFC] shadow-2xl backdrop-blur-xl space-y-4">
+      <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">404 — Page Not Found</h1>
+      <p className="text-xs text-[#94A3B8]">
         {message ||
           (modpackId
             ? `Modpack "${modpackId}" could not be found or no longer exists.`
@@ -22,7 +22,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ message, modpackId }
         <button
           type="button"
           onClick={() => void navigate('/')}
-          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           Return to Modpack Dashboard
         </button>
