@@ -2,12 +2,21 @@ import React, { useState } from 'react';
 import { uploadImageFile } from '../services/api';
 import { COMMON_MC_VERSIONS, type FriendItem, type Modpack, type ModpackInvite } from '../types/consts';
 
+/**
+ * Props for the ModpackProjectsView component.
+ */
 interface ModpackProjectsViewProps {
+  /** List of all modpack projects accessible to the current user. */
   modpacks: Modpack[];
+  /** Current user's friends list, used for quick collaborator invitations in modals. */
   friends: FriendItem[];
+  /** Optional list of pending incoming modpack invitations. */
   invites?: ModpackInvite[];
+  /** Optional ID of the currently active modpack to display a quick "Return to Editing" button. */
   activeModpackId?: string;
+  /** Callback invoked when the user selects a modpack to open in the workspace. */
   onSelectModpack: (pack: Modpack) => void;
+  /** Async callback to create a new modpack project and return the created record. */
   onCreateModpack: (payload: {
     title: string;
     description?: string;
@@ -16,6 +25,7 @@ interface ModpackProjectsViewProps {
     minecraftVersion: string;
     modLoader: Modpack['modLoader'];
   }) => Promise<Modpack>;
+  /** Async callback to update an existing modpack's metadata and pending invites. */
   onEditModpack: (
     id: string,
     payload: {
@@ -25,14 +35,25 @@ interface ModpackProjectsViewProps {
       pendingInvites?: string[];
     }
   ) => Promise<Modpack>;
+  /** Async callback to delete a modpack project by its ID. */
   onDeleteModpack: (id: string) => Promise<void>;
+  /** Optional async callback to send an invitation to a newly added collaborator during editing. */
   onInviteContributor?: (modpackId: string, usernameOrCode: string) => Promise<void>;
+  /** Optional async callback to accept a pending modpack invitation by its ID. */
   onAcceptInvite?: (inviteId: string) => Promise<void>;
+  /** Optional async callback to decline a pending modpack invitation by its ID. */
   onDeclineInvite?: (inviteId: string) => Promise<void>;
 }
 
+// Matches standard UUID strings so raw user IDs are excluded from displayed collaborator counts
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/**
+ * Dashboard view displaying all of the user's Minecraft modpack projects, including:
+ * - A banner for accepting or declining incoming modpack invitations
+ * - A responsive grid of modpack cards with hover edit/delete actions
+ * - Modals for creating and editing modpacks (with image upload and collaborator inviting)
+ */
 export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
   modpacks,
   friends,
@@ -46,21 +67,27 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
   onAcceptInvite,
   onDeclineInvite,
 }) => {
+  // Modal visibility and invitation response state
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingPack, setEditingPack] = useState<Modpack | null>(null);
   const [respondingInviteId, setRespondingInviteId] = useState<string | null>(null);
   const [inviteError, setInviteError] = useState<string | null>(null);
 
-  // Create/Edit form state
+  // Shared Create/Edit form state
   const [title, setTitle] = useState('');
   const [mcVersion, setMcVersion] = useState<string>('1.21.1');
   const [modLoader, setModLoader] = useState<Modpack['modLoader']>('forge');
   const [imageUrl, setImageUrl] = useState('/MCMC.png');
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  // Queued friend codes or usernames to invite when creating or saving a modpack
   const [selectedInviteCodes, setSelectedInviteCodes] = useState<string[]>([]);
   const [inviteCodeInput, setInviteCodeInput] = useState('');
 
+  /**
+   * Handles accepting or declining a pending modpack invitation,
+   * tracking per-invite loading state and surfacing any errors.
+   */
   const handleRespondInvite = async (inviteId: string, action: 'accept' | 'decline') => {
     const handler = action === 'accept' ? onAcceptInvite : onDeclineInvite;
     if (!handler) return;
@@ -75,6 +102,9 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     }
   };
 
+  /**
+   * Resets form fields to defaults and opens the "Create New Modpack" modal.
+   */
   const openCreateModal = () => {
     setTitle('');
     setMcVersion('1.21.1');
@@ -86,6 +116,10 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     setIsCreateOpen(true);
   };
 
+  /**
+   * Populates form fields from the selected modpack and opens the "Edit Modpack" modal.
+   * Stops event propagation so clicking Edit does not also open the modpack workspace.
+   */
   const openEditModal = (pack: Modpack, e: React.MouseEvent) => {
     e.stopPropagation();
     setEditingPack(pack);
@@ -96,11 +130,17 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     setInviteCodeInput('');
   };
 
+  /**
+   * Triggers deletion of a modpack while preventing the parent card's click handler from firing.
+   */
   const handleDeleteClick = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     void onDeleteModpack(id);
   };
 
+  /**
+   * Uploads a newly selected modpack thumbnail image to the server and updates the preview URL.
+   */
   const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -116,6 +156,9 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     }
   };
 
+  /**
+   * Toggles a friend's normalized friend code in the queued collaborator invitations list.
+   */
   const toggleFriendInvite = (friendCode: string) => {
     const normalized = friendCode.trim().toUpperCase();
     setSelectedInviteCodes((prev) =>
@@ -123,6 +166,9 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     );
   };
 
+  /**
+   * Appends a manually entered friend code to the queued invitations list if not already present.
+   */
   const handleAddInviteCode = () => {
     const trimmed = inviteCodeInput.trim().toUpperCase();
     if (!trimmed) return;
@@ -132,6 +178,9 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     setInviteCodeInput('');
   };
 
+  /**
+   * Formats a queued invite code as "Username (CODE)" if it matches someone in the friends list.
+   */
   const formatInviteDisplay = (codeOrLabel: string): string => {
     const matchedFriend = friends.find(
       (f) => f.friendCode.toUpperCase() === codeOrLabel.toUpperCase()
@@ -139,6 +188,9 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     return matchedFriend ? `${matchedFriend.username} (${matchedFriend.friendCode})` : codeOrLabel;
   };
 
+  /**
+   * Submits the Create Modpack form, closes the modal, and immediately opens the new modpack.
+   */
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || isUploadingImage) return;
@@ -153,6 +205,9 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     onSelectModpack(created);
   };
 
+  /**
+   * Submits the Edit Modpack form and dispatches invitations for any newly added invitees.
+   */
   const handleEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingPack || !title.trim() || isUploadingImage) return;
@@ -161,6 +216,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
       imageUrl: imageUrl || '/MCMC.png',
       pendingInvites: selectedInviteCodes,
     });
+    // Send live invite requests only for newly queued collaborators not already pending
     if (onInviteContributor) {
       const existingPending = editingPack.pendingInvites || [];
       for (const invitee of selectedInviteCodes) {
@@ -172,8 +228,13 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
     setEditingPack(null);
   };
 
+  // Resolve the currently active modpack (if any) for the "Return to Editing" shortcut
   const activePack = modpacks.find((p) => p.id === activeModpackId);
 
+  /**
+   * Renders the shared collaborator invitation UI (friends picker, manual friend code input,
+   * and queued invite tags) used inside both the Create and Edit modals.
+   */
   const renderCollaboratorInviteSection = (isEdit = false) => (
     <div className="space-y-2.5 border border-neutral-800 bg-neutral-900/40 p-3">
       <div className="flex items-center justify-between">
@@ -181,7 +242,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
         <span className="text-[11px] text-neutral-400">Accepts invite before joining</span>
       </div>
 
-      {/* Clean Friends List */}
+      {/* Friends List Picker */}
       <div className="space-y-1">
         <span className="block text-[11px] text-neutral-400">From Your Friends</span>
         {friends.length === 0 ? (
@@ -225,7 +286,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
         )}
       </div>
 
-      {/* Invite by Friend Code */}
+      {/* Manual Friend Code Input */}
       <div className="space-y-1 pt-1">
         <span className="block text-[11px] text-neutral-400">Invite by Friend Code</span>
         <div className="flex gap-1.5">
@@ -246,7 +307,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
         </div>
       </div>
 
-      {/* Queued Invitations */}
+      {/* Removable Chips for Queued Invitations */}
       {selectedInviteCodes.length > 0 && (
         <div className="flex flex-wrap gap-1.5 pt-1">
           {selectedInviteCodes.map((code) => (
@@ -371,6 +432,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 </button>
               </div>
 
+              {/* Card Header: Thumbnail, Title, and Version/Loader Summary */}
               <div className="flex items-center gap-3">
                 <img
                   src={pack.imageUrl || '/MCMC.png'}
@@ -385,6 +447,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 </div>
               </div>
 
+              {/* Card Footer: Mod Count & Collaborator/Invite Counts */}
               <div className="mt-4 flex items-center justify-between border-t border-neutral-800 pt-2 text-xs text-neutral-400">
                 <span>{pack.mods.length} Mods</span>
                 <span>
@@ -436,6 +499,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 />
               </div>
 
+              {/* Minecraft Version & Modloader Selectors */}
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-neutral-400 mb-1">Minecraft Version</label>
@@ -452,6 +516,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                   </select>
                 </div>
 
+                {/* Modpack Image File Upload */}
                 <div>
                   <label className="block text-neutral-400 mb-1">Modloader</label>
                   <select

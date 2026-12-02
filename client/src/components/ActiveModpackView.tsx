@@ -3,22 +3,44 @@ import type { ModItem, Modpack } from '../types/consts';
 import { formatDownloads, getModProjectUrl } from '../utils/format';
 import { ModCard } from './ModCard';
 
+/**
+ * Props for the ActiveModpackView component.
+ */
 interface ActiveModpackViewProps {
+  /** The currently active modpack object containing metadata and installed mods. */
   modpack: Modpack;
+  /** Identifier (e.g., username) of the currently logged-in user for vote tracking. */
   currentUser: string;
+  /** List of suggested mods based on the current modpack contents. */
   recommendations: ModItem[];
+  /** Loading state indicator while fetching new mod recommendations. */
   isLoadingRecs: boolean;
+  /** Set of mod IDs currently installed in the modpack for quick lookup. */
   installedModIds: Set<string>;
+  /** Callback to manually refresh the recommended mods list. */
   onRefreshRecommendations: () => void;
+  /** Callback to add a mod to the active modpack. */
   onAddMod: (mod: ModItem) => void;
+  /** Callback to remove a mod from the active modpack by its ID. */
   onRemoveMod: (modId: string) => void;
+  /** Callback to cast or toggle a 'yes' or 'no' vote on a specific mod. */
   onVoteMod: (modId: string, vote: 'yes' | 'no') => void;
+  /** Callback to post a new comment on a specific mod. */
   onCommentMod: (modId: string, text: string) => void;
+  /** Callback to open the modpack export modal/flow. */
   onOpenExport: () => void;
+  /** Callback to navigate to the mod search/discovery view. */
   onGoToSearch: () => void;
+  /** Optional callback to navigate back to the list of all modpack projects. */
   onBackToProjects?: () => void;
 }
 
+/**
+ * Displays the workspace for an active Minecraft modpack, including:
+ * - Modpack header with metadata and quick actions
+ * - List of installed mods with collaborative voting, comments, and removal
+ * - Dynamically updated mod recommendations
+ */
 export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
   modpack,
   currentUser,
@@ -34,9 +56,15 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
   onGoToSearch,
   onBackToProjects,
 }) => {
+  // Stores draft comment text keyed by mod ID so inputs remain independent per mod
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
+  // Tracks which mod currently has its comment section expanded (only one open at a time)
   const [expandedCommentsModId, setExpandedCommentsModId] = useState<string | null>(null);
 
+  /**
+   * Handles submission of a new comment for a specific mod.
+   * Ignores empty/whitespace-only submissions and clears the input on success.
+   */
   const handleCommentSubmit = (modId: string, e: React.FormEvent) => {
     e.preventDefault();
     const text = (commentInputs[modId] || '').trim();
@@ -48,6 +76,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Modpack Header: Icon, Metadata, and Primary Navigation/Export Actions */}
       <div className="border border-neutral-800 bg-neutral-950 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -155,6 +184,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                     </div>
                   </div>
 
+                  {/* Mod Controls: Collaborative Yes/No Voting and Remove Button */}
                   <div className="flex items-center gap-2 text-xs">
                     <button
                       type="button"
@@ -188,6 +218,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                   </div>
                 </div>
 
+                {/* Collapsible Comments Drawer */}
                 <div className="mt-3 border-t border-neutral-800 pt-2 text-xs">
                   <button
                     type="button"
@@ -215,6 +246,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                         </div>
                       )}
 
+                      {/* New Comment Form */}
                       <form
                         onSubmit={(e) => handleCommentSubmit(mod.id, e)}
                         className="flex gap-2 pt-1"
@@ -267,6 +299,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
           </button>
         </div>
 
+        {/* Recommendations Content: Loading, Grid of ModCards, or Empty State */}
         {isLoadingRecs ? (
           <div className="border border-neutral-800 bg-neutral-950 p-4 text-center text-xs text-neutral-400">
             Loading recommendations...

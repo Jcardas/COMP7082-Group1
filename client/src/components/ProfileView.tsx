@@ -1,17 +1,35 @@
 import React, { useState } from 'react';
 import { uploadImageFile } from '../services/api';
 
+/**
+ * Props for the ProfileView component.
+ */
 interface ProfileViewProps {
+  /** Current user's display name. */
   username: string;
+  /** Current user's registered email address. */
   email: string;
+  /** URL of the current user's profile picture. */
   avatarUrl: string;
+  /** Unique friend code other users can use to add or invite this user. */
   friendCode: string;
+  /** Async callback to persist changes to username and/or avatar URL. */
   onUpdateProfile: (updates: { username?: string; avatarUrl?: string }) => Promise<void>;
+  /** Async callback to submit an email address change. */
   onUpdateEmail: (newEmail: string) => Promise<void>;
+  /** Async callback to update the user's account password. */
   onUpdatePassword: (newPassword: string) => Promise<void>;
+  /** Async callback to permanently delete the user's account. */
   onDeleteAccount: () => Promise<void>;
 }
 
+/**
+ * Account settings view allowing the user to:
+ * - View and share their unique friend code
+ * - Update their username and upload a new profile picture
+ * - Change their email address or password
+ * - Permanently delete their account with a two-step confirmation check
+ */
 export const ProfileView: React.FC<ProfileViewProps> = ({
   username,
   email,
@@ -22,20 +40,28 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onUpdatePassword,
   onDeleteAccount,
 }) => {
+  // Draft overrides (null means "fall back to the latest prop value")
   const [editedName, setEditedName] = useState<string | null>(null);
   const [editedAvatar, setEditedAvatar] = useState<string | null>(null);
   const [editedEmail, setEditedEmail] = useState<string | null>(null);
   const [passwordInput, setPasswordInput] = useState('');
+
+  // Status feedback and async operation flags
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  // Derived input values combining local edits with upstream props
   const nameInput = editedName ?? username;
   const avatarInput = editedAvatar ?? avatarUrl;
   const emailInput = editedEmail ?? email;
 
+  /**
+   * Uploads a selected image file as the new avatar and immediately persists it
+   * to the user's profile.
+   */
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -53,6 +79,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     }
   };
 
+  /**
+   * Saves changes to the user's username and profile picture, then clears local draft state.
+   */
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     await onUpdateProfile({ username: nameInput, avatarUrl: avatarInput });
@@ -61,6 +90,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     setStatusMessage('Profile username and picture updated.');
   };
 
+  /**
+   * Submits an email address update request and reports the outcome in the status banner.
+   */
   const handleSaveEmail = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!emailInput.trim()) return;
@@ -73,6 +105,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     }
   };
 
+  /**
+   * Submits a password update request and clears the password input on success.
+   */
   const handleSavePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!passwordInput.trim()) return;
@@ -85,6 +120,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     }
   };
 
+  /**
+   * Executes permanent account deletion after the user confirms the destructive action.
+   */
   const handleConfirmedDelete = async () => {
     setIsDeleting(true);
     try {
@@ -96,10 +134,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
   return (
     <div className="max-w-2xl space-y-6 text-xs">
+      {/* Page Header */}
       <div className="border-b border-neutral-800 pb-2">
         <h1 className="text-lg font-bold text-white">Profile Settings</h1>
       </div>
 
+      {/* Global Status / Feedback Banner */}
       {statusMessage && (
         <div className="border border-neutral-700 bg-neutral-900 p-3 text-white">
           {statusMessage}
@@ -166,7 +206,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </button>
       </form>
 
-      {/* Change Email */}
+      {/* Change Email Form */}
       <form
         onSubmit={handleSaveEmail}
         className="border border-neutral-800 bg-neutral-950 p-4 space-y-3"
@@ -189,7 +229,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </button>
       </form>
 
-      {/* Change Password */}
+      {/* Change Password Form */}
       <form
         onSubmit={handleSavePassword}
         className="border border-neutral-800 bg-neutral-950 p-4 space-y-3"
@@ -213,7 +253,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </button>
       </form>
 
-      {/* Delete Account with Are You Sure Check */}
+      {/* Danger Zone: Two-Step Account Deletion */}
       <div className="border border-neutral-800 bg-neutral-950 p-4 space-y-3">
         <strong className="text-sm text-white block">Delete Account</strong>
         <p className="text-neutral-400">Permanently delete your account and sign out.</p>

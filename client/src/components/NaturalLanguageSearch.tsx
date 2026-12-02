@@ -2,19 +2,37 @@ import React, { useState } from 'react';
 import { COMMON_MC_VERSIONS, POPULAR_MOD_CATEGORIES } from '../types/consts';
 import type { SearchFilterOptions } from '../services/api';
 
+/**
+ * Props for the NaturalLanguageSearch component.
+ */
 interface NaturalLanguageSearchProps {
+  /** Callback triggered to execute a mod search with the current query and filter options. */
   onSearch: (opts: SearchFilterOptions) => void;
+  /** Loading state indicator while a search request is in progress. */
   isLoading: boolean;
+  /** Currently selected modloader filter (e.g., 'forge', 'fabric', 'neoforge', 'quilt'). */
   selectedLoader: string;
+  /** Currently selected Minecraft version filter (e.g., '1.21.1'). */
   selectedVersion: string;
+  /** Currently active mod category filter. */
   selectedCategory: string;
+  /** Currently selected mod repository source ('both', 'modrinth', or 'curseforge'). */
   selectedSource: 'both' | 'modrinth' | 'curseforge';
+  /** Callback to update the selected modloader filter. */
   onLoaderChange: (loader: string) => void;
+  /** Callback to update the selected Minecraft version filter. */
   onVersionChange: (version: string) => void;
+  /** Callback to update the selected mod category filter. */
   onCategoryChange: (category: string) => void;
+  /** Callback to update the selected mod repository source. */
   onSourceChange: (source: 'both' | 'modrinth' | 'curseforge') => void;
 }
 
+/**
+ * Search bar and filter toolbar for discovering Minecraft mods using either
+ * keyword or natural language queries, paired with instant-search dropdowns
+ * for source, modloader, Minecraft version, and popular categories.
+ */
 export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
   onSearch,
   isLoading,
@@ -27,8 +45,12 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
   onCategoryChange,
   onSourceChange,
 }) => {
+  // Controlled text input for the keyword or natural language search query
   const [query, setQuery] = useState('');
 
+  /**
+   * Submits the search form, resetting pagination to page 1 with the active filters.
+   */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSearch({
@@ -44,6 +66,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
 
   return (
     <div className="border border-neutral-800 bg-neutral-950 p-4 text-xs space-y-3">
+      {/* Primary Search Form: Query Input, Filter Dropdowns, and Submit Button */}
       <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2">
         <input
           type="text"
@@ -76,7 +99,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
           <option value="curseforge">CurseForge Only</option>
         </select>
 
-        {/* Modloader Selector */}
+        {/* Modloader Selector (triggers immediate re-search) */}
         <select
           value={selectedLoader}
           onChange={(e) => {
@@ -100,7 +123,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
           <option value="quilt">Quilt</option>
         </select>
 
-        {/* Minecraft Version Selector */}
+        {/* Minecraft Version Selector (triggers immediate re-search) */}
         <select
           value={selectedVersion}
           onChange={(e) => {
@@ -125,6 +148,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
           ))}
         </select>
 
+        {/* Search Submit Button */}
         <button
           type="submit"
           disabled={isLoading}
@@ -134,7 +158,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
         </button>
       </form>
 
-      {/* Popular Categories Filter */}
+      {/* Popular Categories Quick-Filter Bar */}
       <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-800 pt-2">
         <span className="text-neutral-400 mr-1">Categories:</span>
         {POPULAR_MOD_CATEGORIES.map((cat) => (

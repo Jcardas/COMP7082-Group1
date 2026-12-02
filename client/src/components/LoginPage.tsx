@@ -2,17 +2,31 @@ import React, { useMemo, useState } from 'react';
 import { Check, Eye, EyeOff, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
+/** Authentication view modes supported by the login page. */
 type AuthMode = 'signin' | 'signup';
+/** Supported third-party OAuth providers configured in Supabase. */
 type Provider = 'discord' | 'github' | 'google';
+/** Categorical password strength tiers. */
 type StrengthLevel = 'weak' | 'fair' | 'strong';
 
+/**
+ * Result of evaluating a password's strength for the sign-up meter.
+ */
 interface PasswordStrength {
+  /** Number of criteria met (0–4). */
   score: number;
+  /** Human-readable strength label displayed next to the meter. */
   label: string;
+  /** Semantic strength level. */
   level: StrengthLevel;
+  /** Accent hex color used for the strength bar and label. */
   color: string;
 }
 
+/**
+ * Evaluates a password against four criteria (length >= 8, uppercase, number, special char)
+ * and returns a score, label, level, and display color.
+ */
 function evaluatePasswordStrength(password: string): PasswordStrength {
   if (!password) {
     return { score: 0, label: '', level: 'weak', color: '#94A3B8' };
@@ -33,11 +47,21 @@ function evaluatePasswordStrength(password: string): PasswordStrength {
   }
 }
 
+/**
+ * Props for the LoginPage component.
+ */
 interface LoginPageProps {
   onSuccess?: () => void;
 }
 
+/**
+ * Full-page authentication screen powered by Supabase Auth, supporting:
+ * - Email/password sign-in and password reset
+ * - Account registration with real-time password strength and criteria validation
+ * - OAuth sign-in via Discord, GitHub, and Google
+ */
 export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
+  // Active form mode and controlled input fields
   const [authMode, setAuthMode] = useState<AuthMode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -47,6 +71,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
   // - Sign Up: visible by default (showPassword = true)
   const [showPassword, setShowPassword] = useState(false);
 
+  // Tracks which async auth action is currently in flight (e.g., 'signin', 'discord', etc.)
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
@@ -65,7 +90,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
     criteria.minLength && criteria.hasUppercase && criteria.hasNumber && criteria.hasSpecial;
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
 
-  // Handle switching views and setting default password visibility
+  /**
+   * Switches between Sign In and Sign Up modes, clearing messages and password input,
+   * and setting default password visibility based on the target mode.
+   */
   const handleToggleAuthMode = (mode: AuthMode) => {
     setAuthMode(mode);
     setErrorMessage(null);
@@ -74,7 +102,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
     setShowPassword(mode === 'signup');
   };
 
-  // Handle Sign In
+  /**
+   * Authenticates an existing user with email and password via Supabase Auth.
+   */
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
@@ -113,7 +143,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
     }
   };
 
-  // Handle Sign Up
+  /**
+   * Registers a new user with email and password after verifying all password criteria.
+   * Triggers onSuccess immediately if auto-confirmed, or prompts for email verification.
+   */
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
@@ -163,7 +196,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
     }
   };
 
-  // Handle Forgot Password
+  /**
+   * Sends a Supabase password reset email to the currently entered email address.
+   */
   const handleForgotPassword = async () => {
     if (!email) {
       setErrorMessage('Please enter your email address first to reset your password.');
@@ -200,7 +235,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
     }
   };
 
-  // Handle OAuth Sign In
+  /**
+   * Initiates a Supabase OAuth redirect flow for the chosen third-party provider.
+   */
   const handleOAuthSignIn = async (provider: Provider) => {
     if (!supabase) {
       setErrorMessage('Supabase authentication client is not configured.');
@@ -240,19 +277,19 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
       className="min-h-screen flex items-center justify-center p-6 sm:p-10 relative overflow-hidden"
       style={{ backgroundColor: '#0B0F19' }}
     >
-      {/* Decorative Gaming Glows */}
+      {/* Decorative Ambient Background Glow */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none"
         style={{ backgroundColor: 'rgba(249, 158, 255, 0.1)' }}
       />
 
       <div className="w-full max-w-md relative z-10 my-auto">
-        {/* Main Card */}
+        {/* Main Authentication Card */}
         <div
           className="rounded-2xl p-8 sm:p-10 shadow-2xl border backdrop-blur-xl space-y-6"
           style={{ backgroundColor: '#161D2F', borderColor: '#24304A' }}
         >
-          {/* Header */}
+          {/* Card Header: Logo, Mode Title, and App Subtitle */}
           <div className="text-center space-y-2">
             <div
               className="inline-flex items-center justify-center w-56 h-16 rounded-2xl shadow-lg border mb-1 px-3"
@@ -281,7 +318,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             </p>
           </div>
 
-          {/* Error Notification */}
+          {/* Error Notification Banner */}
           {errorMessage && (
             <div
               className="p-4 rounded-xl text-sm flex items-center gap-3 border"
@@ -308,7 +345,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             </div>
           )}
 
-          {/* Info Notification */}
+          {/* Informational / Success Notification Banner */}
           {infoMessage && (
             <div
               className="p-4 rounded-xl text-sm flex items-center gap-3 border"
@@ -391,6 +428,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                     onFocus={(e) => (e.currentTarget.style.borderColor = '#F99EFF')}
                     onBlur={(e) => (e.currentTarget.style.borderColor = '#24304A')}
                   />
+                  {/* Toggle password visibility */}
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
@@ -470,6 +508,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                     onFocus={(e) => (e.currentTarget.style.borderColor = '#F99EFF')}
                     onBlur={(e) => (e.currentTarget.style.borderColor = '#24304A')}
                   />
+                  {/* Toggle password visibility */}
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
@@ -482,13 +521,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                 </div>
               </div>
 
-              {/* Password Strength Meter & Checklist */}
-              <div
+              {/* Password Strength Meter & Criteria Checklist */}              <div
                 className="p-4 rounded-xl space-y-3 border"
                 style={{ backgroundColor: '#161D2F', borderColor: '#24304A' }}
               >
-                {/* Strength Bar */}
-                <div className="space-y-1.5">
+              {/* 4-Segment Strength Bar */}
+              <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
                     <span style={{ color: '#94A3B8' }}>Password strength</span>
                     {password.length > 0 && (
@@ -513,8 +551,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                   </div>
                 </div>
 
-                {/* Criteria Checklist */}
-                <div className="space-y-1.5 pt-1">
+              {/* Individual Criteria Checklist */}
+              <div className="space-y-1.5 pt-1">
                   <div className="flex items-center gap-2 text-xs">
                     <span style={{ color: criteria.minLength ? '#00A9E9' : '#94A3B8' }}>
                       {criteria.minLength ? (
@@ -569,8 +607,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
                 </div>
               </div>
 
-              {/* Primary Sign Up Button */}
-              <button
+              {/* Primary Sign Up Button (disabled until all password criteria are met) */}              <button
                 type="submit"
                 disabled={loadingAction !== null || !allCriteriaMet}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium text-sm transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed mt-4"
@@ -596,7 +633,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             </form>
           )}
 
-          {/* Toggle View Link */}
+          {/* Switch Between Sign In and Sign Up Views */}
           <div className="text-center text-xs pt-2" style={{ color: '#94A3B8' }}>
             {authMode === 'signin' ? (
               <p>
@@ -625,7 +662,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             )}
           </div>
 
-          {/* Divider */}
+          {/* OAuth Section Divider */}
           <div className="relative flex items-center my-2">
             <div className="flex-grow border-t" style={{ borderColor: '#24304A' }} />
             <span
@@ -637,9 +674,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             <div className="flex-grow border-t" style={{ borderColor: '#24304A' }} />
           </div>
 
-          {/* OAuth Buttons */}
+          {/* Third-Party OAuth Sign-In Buttons */}
           <div className="space-y-3">
-            {/* Discord */}
+            {/* Discord OAuth */}
             <button
               onClick={() => handleOAuthSignIn('discord')}
               disabled={loadingAction !== null}
@@ -662,7 +699,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
               <span>Sign in with Discord</span>
             </button>
 
-            {/* GitHub */}
+            {/* GitHub OAuth */}
             <button
               onClick={() => handleOAuthSignIn('github')}
               disabled={loadingAction !== null}
@@ -689,7 +726,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
               <span>Sign in with GitHub</span>
             </button>
 
-            {/* Google */}
+            {/* Google OAuth */}
             <button
               onClick={() => handleOAuthSignIn('google')}
               disabled={loadingAction !== null}
@@ -728,6 +765,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess }) => {
             </button>
           </div>
 
+          {/* Card Footer */}
           <div className="pt-4 border-t text-center" style={{ borderColor: '#24304A' }}>
             <p className="text-xs" style={{ color: '#94A3B8' }}>
               Secured with Supabase Auth &bull; MCMC

@@ -1,20 +1,39 @@
 import React, { useState } from 'react';
 import type { FriendItem, ModpackInvite, UserPresence } from '../types/consts';
 
+/**
+ * Props for the CollaborationSidebar component.
+ */
 interface CollaborationSidebarProps {
+  /** Username of the currently logged-in user. */
   currentUser: string;
+  /** List of usernames (or IDs) who are contributors to the active modpack. */
   contributors: string[];
+  /** Optional list of usernames or friend codes with outstanding invitations. */
   pendingInvites?: string[];
+  /** Optional list of full invite objects used to match and accept/decline pending invites. */
   invites?: ModpackInvite[];
+  /** List of users currently connected to the real-time collaboration session. */
   activeUsers: UserPresence[];
+  /** The current user's friends list, used for quick invitations in the modal. */
   friends: FriendItem[];
+  /** Callback triggered when inviting a collaborator by username or friend code. */
   onInviteContributor: (usernameOrCode: string) => void;
+  /** Optional callback to accept a pending invitation by its ID. */
   onAcceptInvite?: (inviteId: string) => void;
+  /** Optional callback to decline a pending invitation by its ID. */
   onDeclineInvite?: (inviteId: string) => void;
 }
 
+// Matches standard UUID v4 strings so raw user IDs can be filtered out from display names
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/**
+ * Sidebar displaying real-time collaboration details for a modpack, including:
+ * - Active/joined contributors with live online presence badges
+ * - Pending invitations with optional accept/decline controls
+ * - An invite modal supporting both friends-list selection and manual friend codes
+ */
 export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
   currentUser,
   contributors,
@@ -26,11 +45,16 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
   onAcceptInvite,
   onDeclineInvite,
 }) => {
+  // Controls visibility of the "Invite Collaborator" modal
   const [isInviteOpen, setIsInviteOpen] = useState(false);
+  // Controlled input state for manual friend code entry
   const [friendCodeInput, setFriendCodeInput] = useState('');
+  // Feedback banner shown inside the invite modal after sending an invitation
   const [inviteStatusMessage, setInviteStatusMessage] = useState<string | null>(null);
 
+  // Filter out empty entries and raw UUIDs, then deduplicate (case-insensitively) with currentUser first
   const sanitizedContributors = contributors.filter((c) => c && !UUID_REGEX.test(c));
+
   const acceptedContributors: string[] = [];
   const seenContributors = new Set<string>();
   for (const name of [currentUser, ...sanitizedContributors]) {
@@ -42,11 +66,16 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
     }
   }
 
+  // Normalized lookup set of currently online usernames for presence indicators
   const onlineNames = new Set(
     activeUsers.map((u) => (u.username || '').trim().toLowerCase()).filter(Boolean)
   );
   const currentUserNormalized = (currentUser || '').trim().toLowerCase();
 
+  /**
+   * Handles submission of the manual friend code form.
+   * Normalizes the code to uppercase, sends the invite, and shows confirmation.
+   */
   const handleInviteByCode = (e: React.FormEvent) => {
     e.preventDefault();
     if (!friendCodeInput.trim()) return;
@@ -108,6 +137,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
 
             <ul className="space-y-1.5">
               {pendingInvites.map((invitee) => {
+                // Match the invitee name against full invite records to enable accept/decline actions
                 const matchingInvite = invites.find(
                   (inv) =>
                     inv.invitedUser.toLowerCase() === invitee.toLowerCase() &&
@@ -149,6 +179,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
         )}
       </div>
 
+      {/* Primary button to open the collaborator invite modal */}
       <button
         type="button"
         onClick={() => {
@@ -160,6 +191,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
         Invite
       </button>
 
+      {/* Invite Collaborator Modal */}
       {isInviteOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 space-y-4">
@@ -174,6 +206,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
               </button>
             </div>
 
+            {/* Confirmation / status message after sending an invite */}
             {inviteStatusMessage && (
               <div className="border border-neutral-700 bg-neutral-900 p-2.5 text-white">
                 {inviteStatusMessage}

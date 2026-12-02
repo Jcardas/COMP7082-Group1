@@ -2,14 +2,27 @@ import React from 'react';
 import type { ModItem } from '../types/consts';
 import { formatDownloads, getModProjectUrl } from '../utils/format';
 
+/**
+ * Props for the ModCard component.
+ */
 interface ModCardProps {
+  /** Mod metadata object to display on the card. */
   mod: ModItem;
+  /** Whether this mod is already installed in the active modpack. */
   isInstalled: boolean;
+  /** Callback to add the mod to the active modpack. */
   onAdd: (mod: ModItem) => void;
+  /** Callback to remove the mod from the active modpack by its ID. */
   onRemove: (modId: string) => void;
+  /** Optional username of the collaborator who added this mod. */
   addedBy?: string;
 }
 
+/**
+ * Compact card component representing a single Minecraft mod in search results
+ * or recommendation grids, displaying its icon, source badge, summary,
+ * download count, optional AI similarity score, and add/remove controls.
+ */
 export const ModCard: React.FC<ModCardProps> = ({
   mod,
   isInstalled,
@@ -17,10 +30,12 @@ export const ModCard: React.FC<ModCardProps> = ({
   onRemove,
   addedBy,
 }) => {
+  // Resolve the external project page URL (e.g., Modrinth or CurseForge)
   const projectUrl = getModProjectUrl(mod);
 
   return (
     <div className="flex flex-col justify-between border border-neutral-800 bg-neutral-950 p-3 text-xs">
+      {/* Main Content: Mod Icon, Header, Summary, and Stats */}
       <div className="flex items-start gap-3">
         <img
           src={mod.iconUrl || '/MCMC.png'}
@@ -38,6 +53,7 @@ export const ModCard: React.FC<ModCardProps> = ({
             >
               {mod.name}
             </a>
+            {/* Source badge: green for Modrinth, orange for CurseForge/other */}
             <span
               className={`border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                 mod.source === 'modrinth'
@@ -52,6 +68,7 @@ export const ModCard: React.FC<ModCardProps> = ({
           {/* Description above the download count */}
           <p className="text-neutral-300 line-clamp-2">{mod.summary}</p>
 
+          {/* Formatted download count and optional semantic search match percentage */}
           <div className="text-neutral-400">
             {formatDownloads(mod.downloads)}
             {typeof mod.similarity === 'number' && mod.similarity > 0
@@ -61,6 +78,7 @@ export const ModCard: React.FC<ModCardProps> = ({
         </div>
       </div>
 
+      {/* Card Footer: Attribution / Supported Loaders and Add/Remove Action */}
       <div className="mt-3 flex items-center justify-between border-t border-neutral-800 pt-2">
         <span className="text-neutral-500">
           {addedBy ? `By ${addedBy}` : mod.loaders?.slice(0, 2).join(', ') || 'Universal'}

@@ -2,19 +2,37 @@ import React, { useState } from 'react';
 import { exportModpackZip } from '../services/api';
 import type { Modpack } from '../types/consts';
 
+/**
+ * Props for the ExportModal component.
+ */
 interface ExportModalProps {
+  /** Controls whether the export modal is visible. */
   isOpen: boolean;
+  /** Callback to close the modal. */
   onClose: () => void;
+  /** The modpack object to be exported. */
   modpack: Modpack;
 }
 
+/**
+ * Modal dialog allowing users to review modpack metadata, choose an export format
+ * (CurseForge or Modrinth), and download the generated modpack archive.
+ */
 export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpack }) => {
+  // Selected archive format for export
   const [format, setFormat] = useState<'curseforge' | 'modrinth'>('curseforge');
+  // Tracks whether the export API request is currently in progress
   const [isExporting, setIsExporting] = useState(false);
+  // Displays a confirmation banner once the download has been triggered
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
+  // Do not render anything when the modal is closed
   if (!isOpen) return null;
 
+  /**
+   * Requests the exported modpack ZIP from the backend, creates a temporary
+   * object URL, and programmatically triggers a browser file download.
+   */
   const handleDownload = async () => {
     try {
       setIsExporting(true);
@@ -24,9 +42,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
+      // Sanitize modpack title to create a filesystem-safe filename
       a.download = `${modpack.title.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}_${modpack.minecraftVersion}_${format}.zip`;
       document.body.appendChild(a);
       a.click();
+      // Clean up the temporary object URL and anchor element
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
@@ -41,6 +61,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 text-xs text-neutral-200">
+        {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
           <strong className="text-sm text-white">Export Modpack</strong>
           <button
@@ -52,6 +73,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
           </button>
         </div>
 
+        {/* Modal Body: Modpack Summary, Format Selector, and Status Banner */}
         <div className="p-4 space-y-4">
           <div className="border border-neutral-800 bg-neutral-900 p-3 space-y-1">
             <p>
@@ -87,6 +109,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
           )}
         </div>
 
+        {/* Modal Footer: Cancel and Download Actions */}
         <div className="flex justify-end gap-2 border-t border-neutral-800 px-4 py-3">
           <button
             type="button"
