@@ -1,11 +1,20 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
+/**
+ * Props for the NotFoundView component.
+ */
 interface NotFoundViewProps {
-  message?: string;
-  modpackId?: string;
+    /** Optional custom error message (e.g., for access-denied states). */
+    message?: string;
+    /** Optional modpack ID to display in the default not-found message. */
+    modpackId?: string;
 }
 
+/**
+ * Fallback 404 / error view displayed when a route or modpack workspace
+ * cannot be found or accessed, with a button to return to the dashboard.
+ */
 export const NotFoundView: React.FC<NotFoundViewProps> = ({ message, modpackId }) => {
   const navigate = useNavigate();
 
@@ -18,6 +27,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ message, modpackId }
             ? `Modpack "${modpackId}" could not be found or no longer exists.`
             : 'The page or modpack workspace you requested does not exist.')}
       </p>
+        {/* Primary recovery action back to the modpack dashboard */}
       <div className="flex justify-center gap-2 pt-2 text-xs">
         <button
           type="button"
