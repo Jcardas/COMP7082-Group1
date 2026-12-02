@@ -81,7 +81,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
             setFriendCode('');
             setIsAddModalOpen(true);
           }}
-          className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-white hover:bg-neutral-700"
+          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
         >
           + Add Friend
         </button>
@@ -118,14 +118,14 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => void onAcceptFriendRequest(req.id)}
-                    className="border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white hover:bg-neutral-700"
+                    className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => void onDeclineFriendRequest(req.id)}
-                    className="border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 hover:bg-neutral-900"
+                    className="cursor-pointer border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 transition-colors hover:border-neutral-600 hover:bg-neutral-900 hover:text-neutral-200"
                   >
                     Decline
                   </button>
@@ -175,7 +175,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => void onAcceptInvite(inv.id)}
-                      className="border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white hover:bg-neutral-700"
+                      className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                     >
                       Accept Invite
                     </button>
@@ -184,7 +184,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => void onDeclineInvite(inv.id)}
-                      className="border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 hover:bg-neutral-900"
+                      className="cursor-pointer border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 transition-colors hover:border-neutral-600 hover:bg-neutral-900 hover:text-neutral-200"
                     >
                       Decline
                     </button>
@@ -223,7 +223,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewingFriend(friend)}
-                  className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 hover:bg-neutral-800"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   View Profile
                 </button>
@@ -235,14 +235,14 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     setSelectedModpackId(modpacks[0]?.id || '');
                     setInviteMessage(null);
                   }}
-                  className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-40"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Invite to Modpack
                 </button>
                 <button
                   type="button"
                   onClick={() => void onRemoveFriend(friend.id)}
-                  className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 hover:bg-neutral-800"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Remove Friend
                 </button>
@@ -261,7 +261,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -293,13 +293,13 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white"
+                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                 >
                   Send Friend Request
                 </button>
@@ -318,7 +318,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setViewingFriend(null)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -354,7 +354,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setInvitingFriend(null)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -366,7 +366,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 <select
                   value={selectedModpackId}
                   onChange={(e) => setSelectedModpackId(e.target.value)}
-                  className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-white"
+                  className="w-full cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-white transition-colors hover:border-neutral-500"
                 >
                   {modpacks.map((pack) => (
                     <option key={pack.id} value={pack.id}>
@@ -386,13 +386,13 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setInvitingFriend(null)}
-                  className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Close
                 </button>
                 <button
                   type="submit"
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white"
+                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                 >
                   Send Invite
                 </button>

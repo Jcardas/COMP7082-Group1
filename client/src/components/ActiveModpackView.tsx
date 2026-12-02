@@ -70,7 +70,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
               <button
                 type="button"
                 onClick={onBackToProjects}
-                className="border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 hover:bg-neutral-800"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 All Modpacks
               </button>
@@ -78,14 +78,14 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
             <button
               type="button"
               onClick={onGoToSearch}
-              className="border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-200 hover:bg-neutral-800"
+              className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
             >
               Add Mods
             </button>
             <button
               type="button"
               onClick={onOpenExport}
-              className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+              className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
             >
               Export Modpack
             </button>
@@ -100,7 +100,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
           <button
             type="button"
             onClick={onGoToSearch}
-            className="mt-3 border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 hover:bg-neutral-800"
+            className="mt-3 cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
           >
             Go to Search
           </button>
@@ -131,7 +131,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                           href={projectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-white underline"
+                          className="cursor-pointer font-bold text-white underline transition-colors hover:text-neutral-300"
                         >
                           {mod.name}
                         </a>
@@ -159,10 +159,10 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onVoteMod(mod.id, 'yes')}
-                      className={`border px-2.5 py-1 ${
+                      className={`cursor-pointer border px-2.5 py-1 transition-colors ${
                         hasVotedYes
-                          ? 'border-neutral-300 bg-neutral-800 text-white'
-                          : 'border-neutral-800 bg-neutral-900 text-neutral-400'
+                          ? 'border-neutral-300 bg-neutral-800 text-white hover:bg-neutral-700'
+                          : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
                       }`}
                     >
                       Yes ({yesVotes.length})
@@ -170,10 +170,10 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onVoteMod(mod.id, 'no')}
-                      className={`border px-2.5 py-1 ${
+                      className={`cursor-pointer border px-2.5 py-1 transition-colors ${
                         hasVotedNo
-                          ? 'border-neutral-300 bg-neutral-800 text-white'
-                          : 'border-neutral-800 bg-neutral-900 text-neutral-400'
+                          ? 'border-neutral-300 bg-neutral-800 text-white hover:bg-neutral-700'
+                          : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
                       }`}
                     >
                       No ({noVotes.length})
@@ -181,7 +181,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onRemoveMod(mod.id)}
-                      className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 hover:bg-neutral-800"
+                      className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                     >
                       Remove
                     </button>
@@ -192,7 +192,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setExpandedCommentsModId(isCommentsOpen ? null : mod.id)}
-                    className="text-neutral-400 underline hover:text-neutral-200"
+                    className="cursor-pointer text-neutral-400 underline transition-colors hover:text-neutral-200"
                   >
                     Comments ({commentCount})
                   </button>
@@ -233,7 +233,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                         />
                         <button
                           type="submit"
-                          className="border border-neutral-700 bg-neutral-800 px-3 py-1 text-xs text-white"
+                          className="cursor-pointer border border-neutral-700 bg-neutral-800 px-3 py-1 text-xs text-white transition-colors hover:border-neutral-500 hover:bg-neutral-700"
                         >
                           Post
                         </button>
@@ -261,7 +261,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
             type="button"
             onClick={onRefreshRecommendations}
             disabled={isLoadingRecs}
-            className="border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 hover:bg-neutral-800 disabled:opacity-50"
+            className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isLoadingRecs ? 'Refreshing...' : 'Refresh'}
           </button>

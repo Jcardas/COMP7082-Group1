@@ -166,7 +166,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                         href={projectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-bold text-white underline"
+                        className="cursor-pointer text-sm font-bold text-white underline transition-colors hover:text-neutral-300"
                       >
                         {mod.name}
                       </a>
@@ -198,7 +198,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                   <button
                     type="button"
                     onClick={() => void openAddModal(mod)}
-                    className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+                    className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                   >
                     Add to Modpack
                   </button>
@@ -223,7 +223,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
             onPageChange(prev);
             onSearch({ page: prev, limit: 10 });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-40"
+          className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous 10 Rows
         </button>
@@ -240,7 +240,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
             onPageChange(next);
             onSearch({ page: next, limit: 10 });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-40"
+          className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next 10 Rows
         </button>
@@ -255,7 +255,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
               <button
                 type="button"
                 onClick={() => setModalMod(null)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -279,7 +279,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                     <select
                       value={selectedPackId}
                       onChange={(e) => void handlePackSelectChange(e.target.value)}
-                      className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-white"
+                      className="w-full cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-white transition-colors hover:border-neutral-500"
                     >
                       {modpacks.map((pack) => (
                         <option key={pack.id} value={pack.id}>
@@ -330,7 +330,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
               <button
                 type="button"
                 onClick={() => setModalMod(null)}
-                className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -338,7 +338,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                 type="button"
                 onClick={() => void handleConfirmAdd()}
                 disabled={isCheckingDeps || !selectedPackId}
-                className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+                className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Confirm &amp; Add Mod
               </button>

@@ -147,7 +147,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/gif"
                 onChange={(e) => void handleAvatarUpload(e)}
-                className="block w-full text-[11px] text-neutral-300 file:mr-2 file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white hover:file:bg-neutral-700"
+                className="block w-full cursor-pointer text-[11px] text-neutral-300 file:mr-2 file:cursor-pointer file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white file:transition-colors hover:file:border-neutral-500 hover:file:bg-neutral-700"
               />
               {isUploadingAvatar && (
                 <p className="mt-1 text-[11px] text-neutral-400">Uploading profile picture...</p>
@@ -160,7 +160,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <button
           type="submit"
           disabled={isUploadingAvatar}
-          className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Save Profile
         </button>
@@ -183,7 +183,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
         <button
           type="submit"
-          className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
         >
           Update Email
         </button>
@@ -207,7 +207,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
         <button
           type="submit"
-          className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
         >
           Update Password
         </button>
@@ -222,7 +222,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <button
             type="button"
             onClick={() => setConfirmingDelete(true)}
-            className="border border-red-800 bg-red-950 px-3 py-1.5 font-bold text-red-200 hover:bg-red-900"
+            className="cursor-pointer border border-red-800 bg-red-950 px-3 py-1.5 font-bold text-red-200 transition-colors hover:border-red-600 hover:bg-red-900 hover:text-white"
           >
             Delete Account
           </button>
@@ -236,7 +236,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 type="button"
                 disabled={isDeleting}
                 onClick={() => void handleConfirmedDelete()}
-                className="border border-red-700 bg-red-900 px-3 py-1.5 font-bold text-white hover:bg-red-800 disabled:opacity-50"
+                className="cursor-pointer border border-red-700 bg-red-900 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-red-500 enabled:hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDeleting ? 'Deleting...' : 'Yes, Delete Account'}
               </button>
@@ -244,7 +244,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setConfirmingDelete(false)}
-                className="border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 hover:bg-neutral-800"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>

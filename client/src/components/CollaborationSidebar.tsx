@@ -128,14 +128,14 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
                         <button
                           type="button"
                           onClick={() => onAcceptInvite(matchingInvite.id)}
-                          className="border border-neutral-600 bg-neutral-800 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-neutral-700"
+                          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2 py-0.5 text-[11px] font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                         >
                           Accept Join
                         </button>
                         <button
                           type="button"
                           onClick={() => onDeclineInvite(matchingInvite.id)}
-                          className="border border-neutral-800 bg-neutral-900 px-2 py-0.5 text-[11px] text-neutral-400 hover:bg-neutral-800"
+                          className="cursor-pointer border border-neutral-800 bg-neutral-900 px-2 py-0.5 text-[11px] text-neutral-400 transition-colors hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200"
                         >
                           Decline
                         </button>
@@ -155,7 +155,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
           setInviteStatusMessage(null);
           setIsInviteOpen(true);
         }}
-        className="w-full border border-neutral-700 bg-neutral-800 px-3 py-2 font-bold text-white hover:bg-neutral-700"
+        className="w-full cursor-pointer border border-neutral-700 bg-neutral-800 px-3 py-2 font-bold text-white transition-colors hover:border-neutral-500 hover:bg-neutral-700"
       >
         Invite
       </button>
@@ -168,7 +168,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
               <button
                 type="button"
                 onClick={() => setIsInviteOpen(false)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -214,7 +214,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
                               `Invitation sent to ${friend.username}. They will be added once they accept.`
                             );
                           }}
-                          className="border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-white disabled:opacity-50"
+                          className="cursor-pointer border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-white transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {alreadyJoined
                             ? 'Joined'
@@ -245,7 +245,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
                 />
                 <button
                   type="submit"
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white"
+                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
                 >
                   Send Invite
                 </button>

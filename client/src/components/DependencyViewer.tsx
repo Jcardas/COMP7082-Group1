@@ -28,14 +28,14 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
               type="button"
               onClick={onRefresh}
               disabled={isLoading}
-              className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-50"
+              className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? 'Checking...' : 'Refresh'}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 hover:bg-neutral-800"
+              className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
             >
               Close
             </button>

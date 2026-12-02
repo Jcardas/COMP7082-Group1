@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onTabChange('main')}
-              className="flex items-center gap-2 text-left"
+              className="flex cursor-pointer items-center gap-2 text-left transition-opacity hover:opacity-85"
             >
               <img src="/MCMC.png" alt="MCMC Logo" className="h-8 w-8 object-contain" />
               <strong className="font-bold text-white">MCMC</strong>
@@ -44,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onGoBack}
-                className="border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-xs text-neutral-300 hover:bg-neutral-800"
+                className="cursor-pointer border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-xs text-neutral-300 transition-colors hover:border-neutral-600 hover:bg-neutral-800 hover:text-white"
               >
                 &larr; Back
               </button>
@@ -55,10 +55,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onTabChange('main')}
-              className={`border px-3 py-1 text-xs ${
+              className={`cursor-pointer border px-3 py-1 text-xs transition-colors ${
                 activeTab === 'main'
-                  ? 'border-neutral-400 bg-neutral-800 text-white'
-                  : 'border-neutral-800 bg-neutral-900 text-neutral-400'
+                  ? 'border-neutral-400 bg-neutral-800 text-white hover:bg-neutral-700'
+                  : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
               }`}
             >
               Modpacks
@@ -67,10 +67,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onTabChange('search')}
-              className={`border px-3 py-1 text-xs ${
+              className={`cursor-pointer border px-3 py-1 text-xs transition-colors ${
                 activeTab === 'search'
-                  ? 'border-neutral-400 bg-neutral-800 text-white'
-                  : 'border-neutral-800 bg-neutral-900 text-neutral-400'
+                  ? 'border-neutral-400 bg-neutral-800 text-white hover:bg-neutral-700'
+                  : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
               }`}
             >
               Search
@@ -79,10 +79,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onTabChange('friends')}
-              className={`border px-3 py-1 text-xs ${
+              className={`cursor-pointer border px-3 py-1 text-xs transition-colors ${
                 activeTab === 'friends'
-                  ? 'border-neutral-400 bg-neutral-800 text-white'
-                  : 'border-neutral-800 bg-neutral-900 text-neutral-400'
+                  ? 'border-neutral-400 bg-neutral-800 text-white hover:bg-neutral-700'
+                  : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
               }`}
             >
               Friends
@@ -91,10 +91,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onTabChange('profile')}
-              className={`border px-3 py-1 text-xs ${
+              className={`cursor-pointer border px-3 py-1 text-xs transition-colors ${
                 activeTab === 'profile'
-                  ? 'border-neutral-400 bg-neutral-800 text-white'
-                  : 'border-neutral-800 bg-neutral-900 text-neutral-400'
+                  ? 'border-neutral-400 bg-neutral-800 text-white hover:bg-neutral-700'
+                  : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
               }`}
             >
               Profile ({currentUser})
@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onSignOut}
-              className="border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 hover:bg-neutral-800"
+              className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
             >
               Sign Out
             </button>
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenActiveModpack}
-                className={`font-bold hover:underline ${
+                className={`cursor-pointer font-bold transition-colors hover:text-white hover:underline ${
                   activeTab === 'modpack' ? 'text-white' : 'text-neutral-200'
                 }`}
               >
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenActiveModpack}
-                className="border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs text-white hover:bg-neutral-700"
+                className="cursor-pointer border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs text-white transition-colors hover:border-neutral-500 hover:bg-neutral-700"
               >
                 Open Workspace &rarr;
               </button>

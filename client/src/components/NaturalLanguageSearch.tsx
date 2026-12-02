@@ -69,7 +69,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
               limit: 10,
             });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white"
+          className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white transition-colors hover:border-neutral-500"
         >
           <option value="both">Both (CurseForge + Modrinth)</option>
           <option value="modrinth">Modrinth Only</option>
@@ -92,7 +92,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
               limit: 10,
             });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white"
+          className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white transition-colors hover:border-neutral-500"
         >
           <option value="forge">Forge</option>
           <option value="fabric">Fabric</option>
@@ -116,7 +116,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
               limit: 10,
             });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white"
+          className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white transition-colors hover:border-neutral-500"
         >
           {COMMON_MC_VERSIONS.map((v) => (
             <option key={v} value={v}>
@@ -128,7 +128,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
         <button
           type="submit"
           disabled={isLoading}
-          className="border border-neutral-600 bg-neutral-800 px-4 py-2 text-xs font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-4 py-2 text-xs font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? 'Searching...' : 'Search'}
         </button>
@@ -153,10 +153,10 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
                 limit: 10,
               });
             }}
-            className={`border px-2.5 py-1 capitalize ${
+            className={`cursor-pointer border px-2.5 py-1 capitalize transition-colors ${
               selectedCategory === cat
-                ? 'border-neutral-400 bg-neutral-800 text-white'
-                : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200'
+                ? 'border-neutral-400 bg-neutral-800 text-white hover:bg-neutral-700'
+                : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-200'
             }`}
           >
             {cat}

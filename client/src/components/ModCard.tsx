@@ -34,7 +34,7 @@ export const ModCard: React.FC<ModCardProps> = ({
               href={projectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-white underline"
+              className="cursor-pointer font-bold text-white underline transition-colors hover:text-neutral-300"
             >
               {mod.name}
             </a>
@@ -70,7 +70,7 @@ export const ModCard: React.FC<ModCardProps> = ({
           <button
             type="button"
             onClick={() => onRemove(mod.id)}
-            className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 hover:bg-neutral-800"
+            className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
           >
             Remove
           </button>
@@ -78,7 +78,7 @@ export const ModCard: React.FC<ModCardProps> = ({
           <button
             type="button"
             onClick={() => onAdd(mod)}
-            className="border border-neutral-600 bg-neutral-800 px-2.5 py-1 text-white hover:bg-neutral-700"
+            className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2.5 py-1 text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
           >
             Add to Modpack
           </button>

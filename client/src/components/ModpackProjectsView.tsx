@@ -210,10 +210,10 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => toggleFriendInvite(f.friendCode)}
-                    className={`border px-2 py-0.5 text-[11px] ${
+                    className={`cursor-pointer border px-2 py-0.5 text-[11px] transition-colors ${
                       isSelected
-                        ? 'border-neutral-400 bg-neutral-800 font-bold text-white'
-                        : 'border-neutral-700 bg-neutral-900 text-neutral-300 hover:bg-neutral-800'
+                        ? 'border-neutral-400 bg-neutral-800 font-bold text-white hover:bg-neutral-700'
+                        : 'border-neutral-700 bg-neutral-900 text-neutral-300 hover:border-neutral-500 hover:bg-neutral-800 hover:text-white'
                     }`}
                   >
                     {isSelected ? 'Invited ✓' : '+ Invite'}
@@ -239,7 +239,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
           <button
             type="button"
             onClick={handleAddInviteCode}
-            className="border border-neutral-700 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+            className="cursor-pointer border border-neutral-700 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-500 hover:bg-neutral-700"
           >
             {isEdit ? 'Add Invite' : 'Invite'}
           </button>
@@ -260,7 +260,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 onClick={() =>
                   setSelectedInviteCodes((prev) => prev.filter((item) => item !== code))
                 }
-                className="text-neutral-400 hover:text-white"
+                className="cursor-pointer text-neutral-400 transition-colors hover:text-white"
                 aria-label={`Remove ${code}`}
               >
                 &times;
@@ -280,7 +280,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectModpack(activePack)}
-            className="border border-neutral-600 bg-neutral-800 px-3 py-1 text-xs font-bold text-white hover:bg-neutral-700"
+            className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1 text-xs font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
           >
             Return to Editing: {activePack.title} &rarr;
           </button>
@@ -320,7 +320,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleRespondInvite(inv.id, 'accept')}
-                        className="border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+                        className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isBusy ? 'Accepting...' : 'Accept & Join'}
                       </button>
@@ -330,7 +330,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleRespondInvite(inv.id, 'decline')}
-                        className="border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 hover:bg-neutral-900 disabled:opacity-50"
+                        className="cursor-pointer border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 transition-colors enabled:hover:border-neutral-600 enabled:hover:bg-neutral-900 enabled:hover:text-neutral-200 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Decline
                       </button>
@@ -351,21 +351,21 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
             <div
               key={pack.id}
               onClick={() => onSelectModpack(pack)}
-              className="group relative flex cursor-pointer flex-col justify-between border border-neutral-800 bg-neutral-950 p-4 hover:border-neutral-600"
+              className="group relative flex cursor-pointer flex-col justify-between border border-neutral-800 bg-neutral-950 p-4 transition-colors hover:border-neutral-600 hover:bg-neutral-900/40"
             >
               {/* Hover Edit and Delete buttons */}
               <div className="invisible absolute right-2 top-2 flex gap-1 group-hover:visible">
                 <button
                   type="button"
                   onClick={(e) => openEditModal(pack, e)}
-                  className="border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 hover:bg-neutral-800"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteClick(pack.id, e)}
-                  className="border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 hover:bg-neutral-800"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Delete
                 </button>
@@ -402,7 +402,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
         <button
           type="button"
           onClick={openCreateModal}
-          className="flex min-h-[120px] flex-col items-center justify-center border border-dashed border-neutral-700 bg-neutral-950 p-4 text-sm font-bold text-neutral-300 hover:border-neutral-500 hover:text-white"
+          className="flex min-h-[120px] cursor-pointer flex-col items-center justify-center border border-dashed border-neutral-700 bg-neutral-950 p-4 text-sm font-bold text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-900/40 hover:text-white"
         >
           + Create New Modpack
         </button>
@@ -417,7 +417,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -442,7 +442,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                   <select
                     value={mcVersion}
                     onChange={(e) => setMcVersion(e.target.value)}
-                    className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                    className="w-full cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white transition-colors hover:border-neutral-500"
                   >
                     {COMMON_MC_VERSIONS.map((v) => (
                       <option key={v} value={v}>
@@ -457,7 +457,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                   <select
                     value={modLoader}
                     onChange={(e) => setModLoader(e.target.value as Modpack['modLoader'])}
-                    className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                    className="w-full cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white transition-colors hover:border-neutral-500"
                   >
                     <option value="forge">Forge</option>
                     <option value="fabric">Fabric</option>
@@ -481,7 +481,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
                       onChange={(e) => void handleImageFileChange(e)}
-                      className="block w-full text-[11px] text-neutral-300 file:mr-2 file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white hover:file:bg-neutral-700"
+                      className="block w-full cursor-pointer text-[11px] text-neutral-300 file:mr-2 file:cursor-pointer file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white file:transition-colors hover:file:border-neutral-500 hover:file:bg-neutral-700"
                     />
                     {isUploadingImage && (
                       <p className="text-[11px] text-neutral-400">Uploading image...</p>
@@ -497,14 +497,14 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUploadingImage}
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Create Modpack
                 </button>
@@ -523,7 +523,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setEditingPack(null)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
               >
                 Close
               </button>
@@ -555,7 +555,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
                       onChange={(e) => void handleImageFileChange(e)}
-                      className="block w-full text-[11px] text-neutral-300 file:mr-2 file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white hover:file:bg-neutral-700"
+                      className="block w-full cursor-pointer text-[11px] text-neutral-300 file:mr-2 file:cursor-pointer file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white file:transition-colors hover:file:border-neutral-500 hover:file:bg-neutral-700"
                     />
                     {isUploadingImage && (
                       <p className="text-[11px] text-neutral-400">Uploading image...</p>
@@ -571,14 +571,14 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditingPack(null)}
-                  className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUploadingImage}
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Save Changes
                 </button>
