@@ -95,24 +95,31 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   };
 
   return (
-    <div className="max-w-2xl space-y-6 text-xs">
-      <div className="border-b border-neutral-800 pb-2">
-        <h1 className="text-lg font-bold text-white">Profile Settings</h1>
+    <div className="max-w-2xl space-y-5 text-xs">
+      <div className="border-b border-[#24304A] pb-3">
+        <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">Profile Settings</h1>
       </div>
 
       {statusMessage && (
-        <div className="border border-neutral-700 bg-neutral-900 p-3 text-white">
+        <div
+          className="rounded-xl border p-3.5 text-xs"
+          style={{
+            backgroundColor: 'rgba(0, 169, 233, 0.12)',
+            borderColor: 'rgba(0, 169, 233, 0.35)',
+            color: '#00A9E9',
+          }}
+        >
           {statusMessage}
         </div>
       )}
 
       {/* Friend Code Display */}
-      <div className="border border-neutral-800 bg-neutral-950 p-4 space-y-1">
-        <strong className="text-sm text-white block">Your Friend Code</strong>
-        <p className="text-neutral-400">
+      <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 shadow-xl space-y-2">
+        <strong className="text-sm text-[#F8FAFC] block">Your Friend Code</strong>
+        <p className="text-[#94A3B8]">
           Share this code with friends so they can send you a friend request or invite you to modpacks:
         </p>
-        <div className="mt-2 inline-block border border-neutral-700 bg-neutral-900 px-3 py-1.5 font-mono text-sm font-bold text-white">
+        <div className="mt-2 inline-block rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-mono text-sm font-bold text-[#F99EFF]">
           {friendCode}
         </div>
       </div>
@@ -120,37 +127,37 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {/* Username & Profile Picture Upload */}
       <form
         onSubmit={handleSaveProfile}
-        className="border border-neutral-800 bg-neutral-950 p-4 space-y-3"
+        className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 shadow-xl space-y-4"
       >
-        <strong className="text-sm text-white block">Username &amp; Profile Picture</strong>
+        <strong className="text-sm text-[#F8FAFC] block">Username &amp; Profile Picture</strong>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <img
             src={avatarInput || '/MCMC.png'}
             alt={nameInput}
-            className="h-14 w-14 border border-neutral-800 bg-neutral-900 object-contain shrink-0"
+            className="h-14 w-14 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 object-contain shrink-0"
           />
-          <div className="flex-1 space-y-2">
-            <div>
-              <label className="block text-neutral-400 mb-1">Username</label>
+          <div className="flex-1 space-y-3">
+            <div className="space-y-1.5">
+              <label className="block font-medium text-[#94A3B8]">Username</label>
               <input
                 type="text"
                 value={nameInput}
                 onChange={(e) => setEditedName(e.target.value)}
-                className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                className="w-full rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
               />
             </div>
 
-            <div>
-              <label className="block text-neutral-400 mb-1">Upload Profile Picture</label>
+            <div className="space-y-1.5">
+              <label className="block font-medium text-[#94A3B8]">Upload Profile Picture</label>
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/gif"
                 onChange={(e) => void handleAvatarUpload(e)}
-                className="block w-full cursor-pointer text-[11px] text-neutral-300 file:mr-2 file:cursor-pointer file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white file:transition-colors hover:file:border-neutral-500 hover:file:bg-neutral-700"
+                className="block w-full cursor-pointer text-[11px] text-[#94A3B8] file:mr-2.5 file:cursor-pointer file:rounded-lg file:border file:border-[#24304A] file:bg-[#0B0F19]/60 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#F8FAFC] file:transition-all hover:file:border-[#F99EFF]"
               />
               {isUploadingAvatar && (
-                <p className="mt-1 text-[11px] text-neutral-400">Uploading profile picture...</p>
+                <p className="mt-1 text-[11px] text-[#00A9E9]">Uploading profile picture...</p>
               )}
               {uploadError && <p className="mt-1 text-[11px] text-red-400">{uploadError}</p>}
             </div>
@@ -160,7 +167,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <button
           type="submit"
           disabled={isUploadingAvatar}
-          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Save Profile
         </button>
@@ -169,21 +176,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {/* Change Email */}
       <form
         onSubmit={handleSaveEmail}
-        className="border border-neutral-800 bg-neutral-950 p-4 space-y-3"
+        className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 shadow-xl space-y-4"
       >
-        <strong className="text-sm text-white block">Change Email</strong>
-        <div>
-          <label className="block text-neutral-400 mb-1">New Email Address</label>
+        <strong className="text-sm text-[#F8FAFC] block">Change Email</strong>
+        <div className="space-y-1.5">
+          <label className="block font-medium text-[#94A3B8]">New Email Address</label>
           <input
             type="email"
             value={emailInput}
             onChange={(e) => setEditedEmail(e.target.value)}
-            className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+            className="w-full rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
           />
         </div>
         <button
           type="submit"
-          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           Update Email
         </button>
@@ -192,43 +199,43 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {/* Change Password */}
       <form
         onSubmit={handleSavePassword}
-        className="border border-neutral-800 bg-neutral-950 p-4 space-y-3"
+        className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 shadow-xl space-y-4"
       >
-        <strong className="text-sm text-white block">Change Password</strong>
-        <div>
-          <label className="block text-neutral-400 mb-1">New Password</label>
+        <strong className="text-sm text-[#F8FAFC] block">Change Password</strong>
+        <div className="space-y-1.5">
+          <label className="block font-medium text-[#94A3B8]">New Password</label>
           <input
             type="password"
             value={passwordInput}
             onChange={(e) => setPasswordInput(e.target.value)}
             placeholder="Enter new password..."
-            className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+            className="w-full rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
           />
         </div>
         <button
           type="submit"
-          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           Update Password
         </button>
       </form>
 
       {/* Delete Account with Are You Sure Check */}
-      <div className="border border-neutral-800 bg-neutral-950 p-4 space-y-3">
-        <strong className="text-sm text-white block">Delete Account</strong>
-        <p className="text-neutral-400">Permanently delete your account and sign out.</p>
+      <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 shadow-xl space-y-3">
+        <strong className="text-sm text-[#F8FAFC] block">Delete Account</strong>
+        <p className="text-[#94A3B8]">Permanently delete your account and sign out.</p>
 
         {!confirmingDelete ? (
           <button
             type="button"
             onClick={() => setConfirmingDelete(true)}
-            className="cursor-pointer border border-red-800 bg-red-950 px-3 py-1.5 font-bold text-red-200 transition-colors hover:border-red-600 hover:bg-red-900 hover:text-white"
+            className="cursor-pointer rounded-xl border border-red-500/30 bg-red-900/40 px-4 py-2 font-medium text-red-300 transition-all hover:border-red-400/60 hover:bg-red-900/60 hover:text-white"
           >
             Delete Account
           </button>
         ) : (
-          <div className="border border-red-800 bg-red-950/50 p-3 space-y-2.5">
-            <p className="font-bold text-red-200">
+          <div className="rounded-xl border border-red-500/30 bg-red-900/40 p-4 space-y-3">
+            <p className="font-semibold text-red-200">
               Are you sure you want to permanently delete your account? This action cannot be undone.
             </p>
             <div className="flex items-center gap-2">
@@ -236,7 +243,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 type="button"
                 disabled={isDeleting}
                 onClick={() => void handleConfirmedDelete()}
-                className="cursor-pointer border border-red-700 bg-red-900 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-red-500 enabled:hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-xl border border-red-500/50 bg-red-700 px-4 py-2 font-medium text-white transition-all enabled:hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDeleting ? 'Deleting...' : 'Yes, Delete Account'}
               </button>
@@ -244,7 +251,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setConfirmingDelete(false)}
-                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all enabled:hover:border-[#F99EFF] enabled:hover:text-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>

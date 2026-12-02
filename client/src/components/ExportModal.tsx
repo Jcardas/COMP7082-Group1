@@ -39,59 +39,67 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 text-xs text-neutral-200">
-        <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
-          <strong className="text-sm text-white">Export Modpack</strong>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] text-xs text-[#F8FAFC] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#24304A] px-6 py-4">
+          <strong className="text-base font-bold text-[#F8FAFC]">Export Modpack</strong>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+            className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
           >
             Close
           </button>
         </div>
 
-        <div className="p-4 space-y-4">
-          <div className="border border-neutral-800 bg-neutral-900 p-3 space-y-1">
+        <div className="p-6 space-y-4">
+          <div className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3.5 space-y-1.5 text-slate-300">
             <p>
-              <strong>Title:</strong> {modpack.title}
+              <strong className="text-[#F8FAFC]">Title:</strong> {modpack.title}
             </p>
             <p>
-              <strong>Minecraft Version:</strong> {modpack.minecraftVersion}
+              <strong className="text-[#F8FAFC]">Minecraft Version:</strong>{' '}
+              {modpack.minecraftVersion}
             </p>
             <p>
-              <strong>Mod Loader:</strong> {modpack.modLoader}
+              <strong className="text-[#F8FAFC]">Mod Loader:</strong> {modpack.modLoader}
             </p>
             <p>
-              <strong>Mods:</strong> {modpack.mods.length}
+              <strong className="text-[#F8FAFC]">Mods:</strong> {modpack.mods.length}
             </p>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block font-bold text-white">Format</label>
+            <label className="block font-medium text-[#94A3B8]">Format</label>
             <select
               value={format}
               onChange={(e) => setFormat(e.target.value as 'curseforge' | 'modrinth')}
-              className="w-full cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white transition-colors hover:border-neutral-500"
+              className="w-full cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-xs text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
             >
-              <option value="curseforge">CurseForge Manifest (.zip)</option>
-              <option value="modrinth">Modrinth (.mrpack / .zip)</option>
+              <option value="curseforge" className="bg-[#161D2F]">CurseForge Manifest (.zip)</option>
+              <option value="modrinth" className="bg-[#161D2F]">Modrinth (.mrpack / .zip)</option>
             </select>
           </div>
 
           {downloadSuccess && (
-            <div className="border border-neutral-700 bg-neutral-900 p-2 text-neutral-200">
+            <div
+              className="rounded-xl border p-3 text-xs"
+              style={{
+                backgroundColor: 'rgba(0, 169, 233, 0.12)',
+                borderColor: 'rgba(0, 169, 233, 0.35)',
+                color: '#00A9E9',
+              }}
+            >
               Export complete. Download started.
             </div>
           )}
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-neutral-800 px-4 py-3">
+        <div className="flex justify-end gap-2 border-t border-[#24304A] px-6 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+            className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
           >
             Cancel
           </button>
@@ -99,7 +107,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
             type="button"
             onClick={handleDownload}
             disabled={isExporting || modpack.mods.length === 0}
-            className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors enabled:hover:border-neutral-400 enabled:hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isExporting ? 'Exporting...' : 'Download ZIP'}
           </button>

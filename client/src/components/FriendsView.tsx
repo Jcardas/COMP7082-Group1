@@ -71,9 +71,11 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-        <h1 className="text-lg font-bold text-white">Friends &amp; Invitations</h1>
+    <div className="space-y-5">
+      <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+        <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">
+          Friends &amp; Invitations
+        </h1>
         <button
           type="button"
           onClick={() => {
@@ -81,51 +83,58 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
             setFriendCode('');
             setIsAddModalOpen(true);
           }}
-          className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           + Add Friend
         </button>
       </div>
 
       {requestStatus && (
-        <div className="border border-neutral-700 bg-neutral-900 p-3 text-xs text-white">
+        <div
+          className="rounded-xl border p-3.5 text-xs"
+          style={{
+            backgroundColor: 'rgba(0, 169, 233, 0.12)',
+            borderColor: 'rgba(0, 169, 233, 0.35)',
+            color: '#00A9E9',
+          }}
+        >
           {requestStatus}
         </div>
       )}
 
       {/* Incoming Friend Requests */}
       {incomingFriendRequests.length > 0 && (
-        <div className="border border-neutral-700 bg-neutral-950 p-3 text-xs space-y-2">
-          <strong className="text-white block">Incoming Friend Requests</strong>
-          <div className="space-y-1.5">
+        <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl space-y-2.5">
+          <strong className="text-sm text-[#F8FAFC] block">Incoming Friend Requests</strong>
+          <div className="space-y-2">
             {incomingFriendRequests.map((req) => (
               <div
                 key={req.id}
-                className="flex flex-wrap items-center justify-between gap-2 border border-neutral-800 bg-neutral-900 p-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3"
               >
                 <div className="flex items-center gap-2.5">
                   <img
                     src={req.fromAvatarUrl || '/MCMC.png'}
                     alt={req.fromUsername}
-                    className="h-8 w-8 border border-neutral-800 bg-neutral-950 object-contain"
+                    className="h-8 w-8 rounded-lg border border-[#24304A] bg-[#161D2F] object-contain"
                   />
                   <div>
-                    <span className="font-bold text-white">{req.fromUsername}</span>{' '}
-                    <span className="text-neutral-400">({req.fromFriendCode})</span>
+                    <span className="font-bold text-[#F8FAFC]">{req.fromUsername}</span>{' '}
+                    <span className="text-[#94A3B8]">({req.fromFriendCode})</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => void onAcceptFriendRequest(req.id)}
-                    className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+                    className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => void onDeclineFriendRequest(req.id)}
-                    className="cursor-pointer border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 transition-colors hover:border-neutral-600 hover:bg-neutral-900 hover:text-neutral-200"
+                    className="cursor-pointer rounded-xl border border-[#24304A] bg-[#161D2F] px-3 py-1.5 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
                   >
                     Decline
                   </button>
@@ -138,18 +147,18 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
 
       {/* Outgoing Pending Friend Requests */}
       {outgoingFriendRequests.length > 0 && (
-        <div className="border border-neutral-800 bg-neutral-950 p-3 text-xs space-y-2">
-          <strong className="text-neutral-300 block">Sent Friend Requests (Pending)</strong>
-          <div className="space-y-1.5">
+        <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl space-y-2.5">
+          <strong className="text-sm text-[#F8FAFC] block">Sent Friend Requests (Pending)</strong>
+          <div className="space-y-2">
             {outgoingFriendRequests.map((req) => (
               <div
                 key={req.id}
-                className="flex items-center justify-between border border-neutral-800 bg-neutral-900/50 px-2.5 py-1.5"
+                className="flex items-center justify-between rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2"
               >
-                <span className="text-neutral-300">
-                  {req.toUsername} <span className="text-neutral-500">({req.toFriendCode})</span>
+                <span className="text-[#F8FAFC]">
+                  {req.toUsername} <span className="text-[#94A3B8]">({req.toFriendCode})</span>
                 </span>
-                <span className="text-neutral-500">Pending Acceptance</span>
+                <span className="text-[#94A3B8]">Pending Acceptance</span>
               </div>
             ))}
           </div>
@@ -158,24 +167,24 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
 
       {/* Pending Modpack Invitations Section */}
       {invites.length > 0 && (
-        <div className="border border-neutral-700 bg-neutral-950 p-3 text-xs space-y-2">
-          <strong className="text-white block">Modpack Invitations</strong>
-          <div className="space-y-1.5">
+        <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl space-y-2.5">
+          <strong className="text-sm text-[#F8FAFC] block">Modpack Invitations</strong>
+          <div className="space-y-2">
             {invites.map((inv) => (
               <div
                 key={inv.id}
-                className="flex flex-wrap items-center justify-between gap-2 border border-neutral-800 bg-neutral-900 p-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3"
               >
                 <div>
-                  <span className="font-bold text-white">{inv.modpackTitle}</span>{' '}
-                  <span className="text-neutral-400">— Invited by {inv.invitedBy}</span>
+                  <span className="font-bold text-[#F8FAFC]">{inv.modpackTitle}</span>{' '}
+                  <span className="text-[#94A3B8]">— Invited by {inv.invitedBy}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   {onAcceptInvite && (
                     <button
                       type="button"
                       onClick={() => void onAcceptInvite(inv.id)}
-                      className="cursor-pointer border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+                      className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
                     >
                       Accept Invite
                     </button>
@@ -184,7 +193,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => void onDeclineInvite(inv.id)}
-                      className="cursor-pointer border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 transition-colors hover:border-neutral-600 hover:bg-neutral-900 hover:text-neutral-200"
+                      className="cursor-pointer rounded-xl border border-[#24304A] bg-[#161D2F] px-3 py-1.5 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
                     >
                       Decline
                     </button>
@@ -197,25 +206,25 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
       )}
 
       {friends.length === 0 ? (
-        <div className="border border-neutral-800 bg-neutral-950 p-6 text-center text-xs text-neutral-400">
+        <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-8 text-center text-xs text-[#94A3B8] shadow-xl">
           No friends added yet.
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {friends.map((friend) => (
             <div
               key={friend.id}
-              className="flex flex-wrap items-center justify-between gap-4 border border-neutral-800 bg-neutral-950 p-3 text-xs"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl transition-all hover:border-[#F99EFF]/60"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <img
                   src={friend.avatarUrl || '/MCMC.png'}
                   alt={friend.username}
-                  className="h-10 w-10 border border-neutral-800 bg-neutral-900 object-contain"
+                  className="h-10 w-10 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 object-contain"
                 />
                 <div>
-                  <strong className="text-sm text-white">{friend.username}</strong>
-                  <p className="text-neutral-400">Friend Code: {friend.friendCode}</p>
+                  <strong className="text-sm text-[#F8FAFC]">{friend.username}</strong>
+                  <p className="text-[#94A3B8]">Friend Code: {friend.friendCode}</p>
                 </div>
               </div>
 
@@ -223,7 +232,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewingFriend(friend)}
-                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                  className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:border-[#F99EFF]"
                 >
                   View Profile
                 </button>
@@ -235,14 +244,14 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     setSelectedModpackId(modpacks[0]?.id || '');
                     setInviteMessage(null);
                   }}
-                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 transition-colors enabled:hover:border-neutral-500 enabled:hover:bg-neutral-800 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Invite to Modpack
                 </button>
                 <button
                   type="button"
                   onClick={() => void onRemoveFriend(friend.id)}
-                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                  className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 font-medium text-red-300 transition-all hover:border-red-400/50 hover:bg-red-900/30"
                 >
                   Remove Friend
                 </button>
@@ -254,52 +263,52 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
 
       {/* Send Friend Request Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 space-y-3">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <strong className="text-sm text-white">Send Friend Request</strong>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] p-6 text-xs text-[#F8FAFC] shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+              <strong className="text-base font-bold text-[#F8FAFC]">Send Friend Request</strong>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
             </div>
 
-            <form onSubmit={handleAddSubmit} className="space-y-3">
-              <div>
-                <label className="block text-neutral-400 mb-1">Friend Code</label>
+            <form onSubmit={handleAddSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="block font-medium text-[#94A3B8]">Friend Code</label>
                 <input
                   type="text"
                   required
                   value={friendCode}
                   onChange={(e) => setFriendCode(e.target.value)}
                   placeholder="e.g. MCMC-4821"
-                  className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 font-mono text-white"
+                  className="w-full rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 font-mono text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
                 />
-                <p className="mt-1 text-[11px] text-neutral-500">
+                <p className="text-[11px] text-[#94A3B8]">
                   Sends a friend request. Their username will appear once they accept.
                 </p>
               </div>
 
               {requestError && (
-                <div className="border border-red-800 bg-red-950/60 p-2 text-red-200">
+                <div className="rounded-xl border border-red-500/30 bg-red-900/40 p-3 text-red-300">
                   {requestError}
                 </div>
               )}
 
-              <div className="flex justify-end gap-2 border-t border-neutral-800 pt-3">
+              <div className="flex justify-end gap-2 border-t border-[#24304A] pt-4">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                  className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
                 >
                   Send Friend Request
                 </button>
@@ -311,32 +320,32 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
 
       {/* View Friend Profile Modal */}
       {viewingFriend && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 space-y-3">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <strong className="text-sm text-white">Friend Profile</strong>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] p-6 text-xs text-[#F8FAFC] shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+              <strong className="text-base font-bold text-[#F8FAFC]">Friend Profile</strong>
               <button
                 type="button"
                 onClick={() => setViewingFriend(null)}
-                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <img
                 src={viewingFriend.avatarUrl || '/MCMC.png'}
                 alt={viewingFriend.username}
-                className="h-14 w-14 border border-neutral-800 bg-neutral-900 object-contain"
+                className="h-14 w-14 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 object-contain"
               />
               <div>
-                <p className="text-sm font-bold text-white">{viewingFriend.username}</p>
-                <p className="text-neutral-400">Friend Code: {viewingFriend.friendCode}</p>
+                <p className="text-sm font-bold text-[#F8FAFC]">{viewingFriend.username}</p>
+                <p className="text-[#94A3B8]">Friend Code: {viewingFriend.friendCode}</p>
               </div>
             </div>
 
-            <p className="border border-neutral-800 bg-neutral-900 p-2.5 text-neutral-300">
+            <p className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3 text-slate-300">
               {viewingFriend.bio || 'No bio provided.'}
             </p>
           </div>
@@ -345,31 +354,31 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
 
       {/* Invite Friend to Modpack Modal */}
       {invitingFriend && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 space-y-3">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <strong className="text-sm text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] p-6 text-xs text-[#F8FAFC] shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+              <strong className="text-base font-bold text-[#F8FAFC]">
                 Invite {invitingFriend.username} to Modpack
               </strong>
               <button
                 type="button"
                 onClick={() => setInvitingFriend(null)}
-                className="cursor-pointer border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
             </div>
 
-            <form onSubmit={handleInviteSubmit} className="space-y-3">
-              <div>
-                <label className="block text-neutral-400 mb-1">Select Modpack</label>
+            <form onSubmit={handleInviteSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="block font-medium text-[#94A3B8]">Select Modpack</label>
                 <select
                   value={selectedModpackId}
                   onChange={(e) => setSelectedModpackId(e.target.value)}
-                  className="w-full cursor-pointer border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-white transition-colors hover:border-neutral-500"
+                  className="w-full cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
                 >
                   {modpacks.map((pack) => (
-                    <option key={pack.id} value={pack.id}>
+                    <option key={pack.id} value={pack.id} className="bg-[#161D2F]">
                       {pack.title} (MC {pack.minecraftVersion} - {pack.modLoader.toUpperCase()})
                     </option>
                   ))}
@@ -377,22 +386,29 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
               </div>
 
               {inviteMessage && (
-                <div className="border border-neutral-700 bg-neutral-900 p-2 text-white">
+                <div
+                  className="rounded-xl border p-3 text-xs"
+                  style={{
+                    backgroundColor: 'rgba(0, 169, 233, 0.12)',
+                    borderColor: 'rgba(0, 169, 233, 0.35)',
+                    color: '#00A9E9',
+                  }}
+                >
                   {inviteMessage}
                 </div>
               )}
 
-              <div className="flex justify-end gap-2 border-t border-neutral-800 pt-3">
+              <div className="flex justify-end gap-2 border-t border-[#24304A] pt-4">
                 <button
                   type="button"
                   onClick={() => setInvitingFriend(null)}
-                  className="cursor-pointer border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                  className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
                 >
                   Close
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white transition-colors hover:border-neutral-400 hover:bg-neutral-700"
+                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
                 >
                   Send Invite
                 </button>
