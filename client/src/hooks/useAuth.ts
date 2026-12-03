@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import { deleteAccountApi, syncUserToServer } from '../services/api';
+import { isPasswordRecoveryCallback } from '../utils/authRedirect';
 
 // Randomly generated fallback display name used when no user profile or email is available
 const DEFAULT_FALLBACK_USER = `Crafter_${Math.floor(100 + Math.random() * 900)}`;
@@ -29,6 +30,11 @@ export function useAuth() {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [localAuthenticated, setLocalAuthenticated] = useState<boolean>(false);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? isPasswordRecoveryCallback(window.location.search, window.location.hash)
+      : false
+  );
 
   // Local overrides for profile fields updated during the current session
   const [customUsername, setCustomUsername] = useState<string>('');
@@ -61,10 +67,15 @@ export function useAuth() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!isMounted) return;
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+      } else if (event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        setIsPasswordRecovery(false);
+      }
       setIsLoading(false);
     });
 
@@ -86,6 +97,7 @@ export function useAuth() {
    */
   const signOut = useCallback(async () => {
     setLocalAuthenticated(false);
+    setIsPasswordRecovery(false);
     setCustomUsername('');
     setCustomEmail('');
     setCustomAvatarUrl('');
@@ -248,6 +260,7 @@ export function useAuth() {
     friendCode,
     isAuthenticated,
     isLoading,
+    isPasswordRecovery,
     markAuthenticated,
     signOut,
     signInWithOAuth,
