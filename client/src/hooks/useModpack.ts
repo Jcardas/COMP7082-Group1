@@ -373,7 +373,13 @@ export function useModpack(
       const mergeMods = (existing: ModItem[]) => {
         const next = [...existing];
         for (const candidate of allToAdd) {
-          if (!next.some((m) => m.id === candidate.id || m.externalModId === candidate.externalModId)) {
+          if (
+              !next.some(
+                  (m) =>
+                      m.id === candidate.id ||
+                      (Boolean(candidate.externalModId) && m.externalModId === candidate.externalModId)
+              )
+          ) {
             next.push(candidate);
           }
         }
