@@ -1,12 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   PasswordChecklist,
   areAllPasswordCriteriaMet,
   getPasswordCriteria,
 } from './auth/PasswordChecklist';
 import { supabase } from '../lib/supabase';
+import { getSafeRedirectPath, type RedirectLocationLike } from '../utils/authRedirect';
 
 /** Authentication view modes supported by the login page. */
 type AuthMode = 'signin' | 'signup';
@@ -20,6 +21,13 @@ type Provider = 'discord' | 'github' | 'google';
  */
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const routeState = location.state as {
+    from?: RedirectLocationLike;
+    authError?: string;
+  } | null;
+  const redirectTarget = getSafeRedirectPath(routeState?.from);
+
   const [authMode, setAuthMode] = useState<AuthMode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -31,7 +39,7 @@ export const LoginPage: React.FC = () => {
 
   // Tracks which async auth action is currently in flight (e.g., 'signin', 'discord', etc.)
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(routeState?.authError || null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
   // Real-time criteria checks
@@ -83,7 +91,7 @@ export const LoginPage: React.FC = () => {
         setLoadingAction(null);
       } else {
         console.log('[Auth] Successfully signed in:', data);
-        void navigate('/', { replace: true });
+        void navigate(redirectTarget, { replace: true });
       }
     } catch (err) {
       console.error('[Auth] Unexpected error during sign in:', err);
@@ -135,7 +143,7 @@ export const LoginPage: React.FC = () => {
       } else {
         console.log('[Auth] Successfully signed up:', data);
         if (data.session) {
-          void navigate('/', { replace: true });
+          void navigate(redirectTarget, { replace: true });
         } else {
           setInfoMessage('Registration successful! Please check your email to confirm your account.');
         }

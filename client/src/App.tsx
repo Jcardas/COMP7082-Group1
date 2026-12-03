@@ -8,9 +8,11 @@ import { ProfileView } from './components/ProfileView';
 import { SearchDiscoverView } from './components/SearchDiscoverView';
 import { useAuth } from './hooks/useAuth';
 import { useModpack } from './hooks/useModpack';
+import { AuthCallbackRoute } from './routes/AuthCallbackRoute';
 import { ModpackWorkspaceRoute } from './routes/ModpackWorkspaceRoute';
 import { NotFoundView } from './routes/NotFoundView';
 import { ProtectedRoute } from './routes/ProtectedRoute';
+import { getSafeRedirectPath, type RedirectLocationLike } from './utils/authRedirect';
 
 const TAB_ROUTES: Record<ActiveTab, string> = {
   main: '/',
@@ -48,8 +50,9 @@ export function App() {
   const pack = useModpack(storedSelection.id, auth.displayName, auth.userId, auth.friendCode);
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectPath =
-    (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || '/';
+  const redirectPath = getSafeRedirectPath(
+    (location.state as { from?: RedirectLocationLike } | null)?.from
+  );
 
   // Derive verified active modpack (clears automatically if not accessible or deleted)
   const verifiedPack = pack.modpacksLoaded
@@ -105,6 +108,16 @@ export function App() {
           ) : (
             <LoginPage />
           )
+        }
+      />
+      <Route
+        path="/auth/callback"
+        element={
+          <AuthCallbackRoute
+            isAuthenticated={auth.isAuthenticated}
+            isLoading={auth.isLoading}
+            isPasswordRecovery={auth.isPasswordRecovery}
+          />
         }
       />
       <Route
