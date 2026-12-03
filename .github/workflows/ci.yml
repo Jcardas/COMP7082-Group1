@@ -22,7 +22,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: rm -f package-lock.json && npm install --no-audit --no-fund
+        run: rm -f package-lock.json && npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Lint client
         run: npm run lint
