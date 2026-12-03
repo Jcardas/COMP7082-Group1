@@ -159,7 +159,8 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
     }
   };
 
-// Enforce strictly 10 rows per page and compute total page count  const visibleRows = searchResults.slice(0, 10);
+  // Enforce strictly 10 rows per page and compute total page count
+  const visibleRows = searchResults.slice(0, 10);
   const totalPages = Math.max(1, Math.ceil(searchTotal / 10));
 
   return (

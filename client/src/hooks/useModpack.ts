@@ -236,7 +236,8 @@ export function useModpack(
     }
   }, [currentFriendCode, currentUser, currentUserId]);
 
-// Initial load of user-scoped modpacks, friends, friend requests, invites, active modpack, and starter search  useEffect(() => {
+  // Initial load of user-scoped modpacks, friends, friend requests, invites, active modpack, and starter search
+  useEffect(() => {
     let isMounted = true;
 
     if (!currentUserId) {
@@ -282,7 +283,7 @@ export function useModpack(
       })
       .catch((err) => console.warn('Could not list invites:', err));
 
-  // When no specific modpack is active, populate default starter search results
+    // When no specific modpack is active, populate default starter search results
     if (!modpackId) {
       searchMods({ query: '', loader: 'forge', version: '1.21.1', page: 1, limit: 10 })
         .then((searchData) => {
@@ -299,7 +300,7 @@ export function useModpack(
       };
     }
 
-  // Fetch the active modpack and align initial search filters to its loader and Minecraft version
+    // Fetch the active modpack and align initial search filters to its loader and Minecraft version
     getModpack(modpackId, currentUserId, currentUser)
       .then((pack) => {
         if (!isMounted || !pack) return;
@@ -352,7 +353,8 @@ export function useModpack(
     };
   }, [modpackId, currentUser, currentUserId, currentFriendCode]);
 
-// Periodic polling (every 8s) to sync incoming friend requests, accepted friends, and modpack invites  useEffect(() => {
+  // Periodic polling (every 8s) to sync incoming friend requests, accepted friends, and modpack invites
+  useEffect(() => {
     if (!currentUserId) return;
     const interval = setInterval(() => {
       void refreshSocialAndPacks();
@@ -450,7 +452,7 @@ export function useModpack(
     [currentUser, currentUserId, modpack, modpacks]
   );
 
-/** Convenience wrapper to add a mod directly to the currently active modpack. */
+  /** Convenience wrapper to add a mod directly to the currently active modpack. */
   const addMod = useCallback(
     (mod: ModItem, user = currentUser) => {
       void addModToTargetPack(mod, modpack.id, user);
@@ -458,10 +460,10 @@ export function useModpack(
     [addModToTargetPack, currentUser, modpack.id]
   );
 
-/**
- * Removes a mod from the active modpack optimistically, persists the removal,
- * and broadcasts the event to connected collaborators.
- */
+  /**
+   * Removes a mod from the active modpack optimistically, persists the removal,
+   * and broadcasts the event to connected collaborators.
+   */
   const removeMod = useCallback(
     (modId: string, user = currentUser) => {
       setModpack((prev) => {
@@ -489,10 +491,10 @@ export function useModpack(
     [currentUser, currentUserId, modpack.id]
   );
 
-/**
- * Casts or toggles a 'yes'/'no' vote on a mod optimistically, emits a Socket.IO event,
- * and reconciles local state with the authoritative vote counts returned by the server.
- */
+  /**
+   * Casts or toggles a 'yes'/'no' vote on a mod optimistically, emits a Socket.IO event,
+   * and reconciles local state with the authoritative vote counts returned by the server.
+   */
   const voteMod = useCallback(
     (modId: string, vote: 'yes' | 'no', user = currentUser) => {
       const targetPackId = modpack.id;
@@ -564,10 +566,10 @@ export function useModpack(
     [currentUser, currentUserId, modpack.id]
   );
 
-/**
- * Appends a new comment to a mod optimistically, broadcasts it over Socket.IO,
- * and persists it via the REST API.
- */
+  /**
+   * Appends a new comment to a mod optimistically, broadcasts it over Socket.IO,
+   * and persists it via the REST API.
+   */
   const commentMod = useCallback(
     (modId: string, text: string, user = currentUser) => {
       const targetPackId = modpack.id;
@@ -643,7 +645,7 @@ export function useModpack(
     [currentUser, currentUserId, refreshInvites]
   );
 
-/** Updates a modpack's metadata and syncs both the project list and active workspace state. */
+  /** Updates a modpack's metadata and syncs both the project list and active workspace state. */
   const editModpackProject = useCallback(
     async (
       id: string,
@@ -664,7 +666,7 @@ export function useModpack(
     [currentUserId, modpack.id]
   );
 
-/** Deletes a modpack project on the server and removes it from local state. */
+  /** Deletes a modpack project on the server and removes it from local state. */
   const deleteModpackProject = useCallback(
     async (id: string) => {
       await apiDeleteModpack(id, currentUserId);
@@ -739,7 +741,7 @@ export function useModpack(
     [currentUser, currentUserId, modpack.id, refreshSocialAndPacks]
   );
 
-/** Declines a pending modpack invitation and clears it from local invite lists. */
+  /** Declines a pending modpack invitation and clears it from local invite lists. */
   const declineInvite = useCallback(
     async (inviteId: string) => {
       const { invite } = await apiDeclineInvite(inviteId, {
@@ -792,7 +794,7 @@ export function useModpack(
     [currentFriendCode, currentUser, currentUserId]
   );
 
-/** Accepts an incoming friend request and adds the new friend to the friends list. */
+  /** Accepts an incoming friend request and adds the new friend to the friends list. */
   const acceptFriendRequestAction = useCallback(
     async (requestId: string) => {
       const { friend } = await apiAcceptFriendRequest(requestId, currentUserId);
