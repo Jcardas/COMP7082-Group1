@@ -1,0 +1,130 @@
+name: CD Pipeline
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target deployment environment
+        required: true
+        default: staging
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-smoke-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+        run: npm ci --no-audit --no-fund
+
+      - name: Build client and server production bundles
+        run: npm run build
+
+      - name: Run CD production smoke verification
+        run: npm run test:cd
+
+      - name: Package release archive
+        run: |
+          mkdir -p release
+          tar -czf release/mcmc-release.tar.gz \
+            package.json \
+            server/package.json \
+            server/dist \
+            client/dist
+
+      - name: Upload release package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcmc-release
+          path: release/mcmc-release.tar.gz
+          retention-days: 14
+
+  deploy-and-verify:
+    needs: package-and-smoke-test
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download verified release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mcmc-release
+          path: release
+
+      - name: Trigger backend deploy webhook (if configured)
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "Triggering backend deployment hook..."
+            curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
+          else
+            echo "RENDER_DEPLOY_HOOK_URL not configured; skipping external backend deploy."
+          fi
+
+      - name: Trigger frontend deploy webhook (if configured)
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "Triggering frontend deployment hook..."
+            curl -fsSL -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          else
+            echo "VERCEL_DEPLOY_HOOK_URL not configured; skipping external frontend deploy."
+          fi
+
+      - name: Verify live deployed API (if DEPLOYED_API_URL is set)
+        env:
+          DEPLOYED_API_URL: ${{ vars.DEPLOYED_API_URL }}
+        run: |
+          if [ -n "$DEPLOYED_API_URL" ]; then
+            node scripts/cd-smoke-test.mjs --url "$DEPLOYED_API_URL"
+          else
+            echo "DEPLOYED_API_URL not set; skipping live remote API smoke check."
+          fi
+
+      - name: Verify live deployed client (if DEPLOYED_CLIENT_URL is set)
+        env:
+          DEPLOYED_CLIENT_URL: ${{ vars.DEPLOYED_CLIENT_URL }}
+        run: |
+          if [ -n "$DEPLOYED_CLIENT_URL" ]; then
+            curl -fsSL "$DEPLOYED_CLIENT_URL" > /dev/null
+            echo "✓ Deployed client responded with HTTP 200"
+          else
+            echo "DEPLOYED_CLIENT_URL not set; skipping live remote client check."
+          fi
+
+      - name: Publish GitHub Release on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/mcmc-release.tar.gz
+          generate_release_notes: true

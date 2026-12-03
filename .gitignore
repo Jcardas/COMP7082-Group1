@@ -13,6 +13,8 @@ node_modules/
 # Build outputs
 dist/
 build/
+.next/
+out/
 *.tsbuildinfo
 
 # Logs
@@ -45,3 +47,6 @@ coverage/
 *.zip
 temp/
 exports/
+.data/
+server/.data/
+server/uploads/
