@@ -14,7 +14,9 @@
     "build": "npm run build -w server && npm run build -w client",
     "build:server": "npm run build -w server",
     "build:client": "npm run build -w client",
-    "lint": "npm run lint -w client"
+    "lint": "npm run lint -w client",
+    "test": "npm --prefix server test",
+    "test:cd": "node scripts/cd-smoke-test.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
