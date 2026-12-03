@@ -77,7 +77,7 @@ export const ModpackWorkspaceRoute: React.FC<ModpackWorkspaceRouteProps> = ({
     <>
       {/* Floating real-time collaboration toast notification */}
       {collab.notification && (
-        <div className="fixed bottom-4 right-4 z-50 border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white">
+        <div className="fixed bottom-4 right-4 z-50 rounded-xl border border-[#00A9E9]/40 bg-[#161D2F]/95 px-4 py-2.5 text-xs font-medium text-[#F8FAFC] shadow-2xl backdrop-blur-xl">
           {collab.notification}
         </div>
       )}

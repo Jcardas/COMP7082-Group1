@@ -32,40 +32,38 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="flex max-h-[85vh] w-full max-w-xl flex-col border border-neutral-700 bg-neutral-950 text-xs text-neutral-200">
-        <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
-          <strong className="text-sm text-white">Dependency Analysis</strong>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+      <div className="flex max-h-[85vh] w-full max-w-xl flex-col rounded-2xl border border-[#24304A] bg-[#161D2F] text-xs text-[#F8FAFC] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#24304A] px-6 py-4">
+          <strong className="text-base font-bold text-[#F8FAFC]">Dependency Analysis</strong>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onRefresh}
               disabled={isLoading}
-              className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-50"
+              className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 font-medium text-[#F8FAFC] transition-all enabled:hover:border-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? 'Checking...' : 'Refresh'}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-200 hover:bg-neutral-800"
+              className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
             >
               Close
             </button>
           </div>
         </div>
 
-        {/* Scrollable Modal Body */}
-        <div className="overflow-y-auto p-4 space-y-4">
+        <div className="overflow-y-auto p-6 space-y-4">
           {isLoading ? (
-            <p className="text-neutral-400">Analyzing dependencies...</p>
+            <p className="text-[#94A3B8]">Analyzing dependencies...</p>
           ) : !analysis ? (
-            <p className="text-neutral-400">No dependency data available.</p>
+            <p className="text-[#94A3B8]">No dependency data available.</p>
           ) : (
             <>
-              {/* Overall Validation Status Banner */}
-              <div className="border border-neutral-800 bg-neutral-900 p-3">
-                <strong className="text-white">
+              <div className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3.5">
+                <strong className="text-[#F8FAFC]">
                   Status: {analysis.isValid ? 'VALID' : 'ISSUES DETECTED'}
                 </strong>
               </div>
@@ -73,13 +71,16 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
               {/* Missing Dependencies Section (rendered only if missing deps exist) */}
               {analysis.missingDependencies.length > 0 && (
                 <div className="space-y-2">
-                  <strong className="text-white">
+                  <strong className="text-[#F8FAFC]">
                     Missing Dependencies ({analysis.missingDependencies.length})
                   </strong>
                   {analysis.missingDependencies.map((item, idx) => (
-                    <div key={idx} className="border border-neutral-800 bg-neutral-900 p-2.5">
-                      <p className="font-bold text-white">{item.modName}</p>
-                      <ul className="mt-1 list-disc list-inside text-neutral-300">
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3"
+                    >
+                      <p className="font-bold text-[#F8FAFC]">{item.modName}</p>
+                      <ul className="mt-1 list-disc list-inside text-slate-300">
                         {item.missing.map((dep, dIdx) => (
                           <li key={dIdx}>
                             {dep.name || dep.id} ({dep.dependencyType})
@@ -94,12 +95,12 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
               {/* Circular Dependencies Section (rendered only if cycles are detected) */}
               {analysis.cycles.length > 0 && (
                 <div className="space-y-2">
-                  <strong className="text-white">
+                  <strong className="text-[#F8FAFC]">
                     Circular Dependencies ({analysis.cycles.length})
                   </strong>
-                  <div className="border border-neutral-800 bg-neutral-900 p-2.5">
+                  <div className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3">
                     {analysis.cycles.map((cycle, idx) => (
-                      <p key={idx} className="font-mono">
+                      <p key={idx} className="font-mono text-slate-300">
                         {cycle.join(' -> ')}
                       </p>
                     ))}
@@ -109,8 +110,8 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
 
               {analysis.installOrder && analysis.installOrder.length > 0 && (
                 <div className="space-y-2">
-                  <strong className="text-white">Topological Install Order</strong>
-                  <ol className="list-decimal list-inside border border-neutral-800 bg-neutral-900 p-2.5 space-y-1">
+                  <strong className="text-[#F8FAFC]">Topological Install Order</strong>
+                  <ol className="list-decimal list-inside rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3 space-y-1 text-slate-300">
                     {analysis.installOrder.map((modName: string, idx: number) => (
                       <li key={idx}>{modName}</li>
                     ))}
