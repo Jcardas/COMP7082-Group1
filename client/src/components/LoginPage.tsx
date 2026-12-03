@@ -8,8 +8,16 @@ import {
 } from './auth/PasswordChecklist';
 import { supabase } from '../lib/supabase';
 
+/** Authentication view modes supported by the login page. */
 type AuthMode = 'signin' | 'signup';
+/** Supported third-party OAuth providers configured in Supabase. */
 type Provider = 'discord' | 'github' | 'google';
+/**
+ * Full-page authentication screen powered by Supabase Auth, supporting:
+ * - Email/password sign-in and password reset
+ * - Account registration with real-time password strength and criteria validation
+ * - OAuth sign-in via Discord, GitHub, and Google
+ */
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [authMode, setAuthMode] = useState<AuthMode>('signin');
@@ -21,6 +29,7 @@ export const LoginPage: React.FC = () => {
   // - Sign Up: visible by default (showPassword = true)
   const [showPassword, setShowPassword] = useState(false);
 
+  // Tracks which async auth action is currently in flight (e.g., 'signin', 'discord', etc.)
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
@@ -29,7 +38,10 @@ export const LoginPage: React.FC = () => {
   const criteria = useMemo(() => getPasswordCriteria(password), [password]);
   const allCriteriaMet = areAllPasswordCriteriaMet(criteria);
 
-  // Handle switching views and setting default password visibility
+  /**
+   * Switches between Sign In and Sign Up modes, clearing messages and password input,
+   * and setting default password visibility based on the target mode.
+   */
   const handleToggleAuthMode = (mode: AuthMode) => {
     setAuthMode(mode);
     setErrorMessage(null);
@@ -38,7 +50,9 @@ export const LoginPage: React.FC = () => {
     setShowPassword(mode === 'signup');
   };
 
-  // Handle Sign In
+  /**
+   * Authenticates an existing user with email and password via Supabase Auth.
+   */
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -78,7 +92,10 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  // Handle Sign Up
+  /**
+   * Registers a new user with email and password after verifying all password criteria.
+   * Triggers onSuccess immediately if auto-confirmed, or prompts for email verification.
+   */
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -131,7 +148,9 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  // Handle Forgot Password
+  /**
+   * Sends a Supabase password reset email to the currently entered email address.
+   */
   const handleForgotPassword = async () => {
     if (!email) {
       setErrorMessage('Please enter your email address first to reset your password.');
@@ -168,7 +187,9 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  // Handle OAuth Sign In
+  /**
+   * Initiates a Supabase OAuth redirect flow for the chosen third-party provider.
+   */
   const handleOAuthSignIn = async (provider: Provider) => {
     if (!supabase) {
       setErrorMessage('Supabase authentication client is not configured.');
@@ -208,19 +229,19 @@ export const LoginPage: React.FC = () => {
       className="min-h-screen flex items-center justify-center p-6 sm:p-10 relative overflow-hidden"
       style={{ backgroundColor: '#0B0F19' }}
     >
-      {/* Decorative Gaming Glows */}
+      {/* Decorative Ambient Background Glow */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none"
         style={{ backgroundColor: 'rgba(249, 158, 255, 0.1)' }}
       />
 
       <div className="w-full max-w-md relative z-10 my-auto">
-        {/* Main Card */}
+        {/* Main Authentication Card */}
         <div
           className="rounded-2xl p-8 sm:p-10 shadow-2xl border backdrop-blur-xl space-y-6"
           style={{ backgroundColor: '#161D2F', borderColor: '#24304A' }}
         >
-          {/* Header */}
+          {/* Card Header: Logo, Mode Title, and App Subtitle */}
           <div className="text-center space-y-2">
             <div
               className="inline-flex items-center justify-center w-56 h-16 rounded-2xl shadow-lg border mb-1 px-3"
@@ -249,7 +270,7 @@ export const LoginPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Error Notification */}
+          {/* Error Notification Banner */}
           {errorMessage && (
             <div
               className="p-4 rounded-xl text-sm flex items-center gap-3 border"
@@ -276,7 +297,7 @@ export const LoginPage: React.FC = () => {
             </div>
           )}
 
-          {/* Info Notification */}
+          {/* Informational / Success Notification Banner */}
           {infoMessage && (
             <div
               className="p-4 rounded-xl text-sm flex items-center gap-3 border"
@@ -396,7 +417,7 @@ export const LoginPage: React.FC = () => {
             </button>
           </form>
 
-          {/* Toggle View Link */}
+          {/* Switch Between Sign In and Sign Up Views */}
           <div className="text-center text-xs pt-2" style={{ color: '#94A3B8' }}>
             {authMode === 'signin' ? (
               <p>
@@ -423,7 +444,7 @@ export const LoginPage: React.FC = () => {
             )}
           </div>
 
-          {/* Divider */}
+          {/* OAuth Section Divider */}
           <div className="relative flex items-center my-2">
             <div className="flex-grow border-t" style={{ borderColor: '#24304A' }} />
             <span
@@ -435,9 +456,9 @@ export const LoginPage: React.FC = () => {
             <div className="flex-grow border-t" style={{ borderColor: '#24304A' }} />
           </div>
 
-          {/* OAuth Buttons */}
+          {/* Third-Party OAuth Sign-In Buttons */}
           <div className="space-y-3">
-            {/* Discord */}
+            {/* Discord OAuth */}
             <button
               type="button"
               onClick={() => handleOAuthSignIn('discord')}
@@ -463,7 +484,7 @@ export const LoginPage: React.FC = () => {
               <span>Sign in with Discord</span>
             </button>
 
-            {/* GitHub */}
+            {/* GitHub OAuth */}
             <button
               type="button"
               onClick={() => handleOAuthSignIn('github')}
@@ -493,7 +514,7 @@ export const LoginPage: React.FC = () => {
               <span>Sign in with GitHub</span>
             </button>
 
-            {/* Google */}
+            {/* Google OAuth */}
             <button
               type="button"
               onClick={() => handleOAuthSignIn('google')}
@@ -535,6 +556,7 @@ export const LoginPage: React.FC = () => {
             </button>
           </div>
 
+          {/* Card Footer */}
           <div className="pt-4 border-t text-center" style={{ borderColor: '#24304A' }}>
             <p className="text-xs" style={{ color: '#94A3B8' }}>
               Secured with Supabase Auth &bull; MCMC

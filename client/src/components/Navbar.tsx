@@ -1,18 +1,36 @@
 import React from 'react';
 
+/** Top-level navigation tabs available in the MCMC application. */
 export type ActiveTab = 'main' | 'modpack' | 'search' | 'friends' | 'profile';
 
+/**
+ * Props for the Navbar component.
+ */
 interface NavbarProps {
+  /** Currently active navigation tab. */
   activeTab: ActiveTab;
+  /** Callback to switch between top-level navigation tabs. */
   onTabChange: (tab: ActiveTab) => void;
+  /** Display name of the currently signed-in user. */
   currentUser: string;
+  /** Optional flag indicating whether the user is authenticated. */
   isAuthenticated?: boolean;
+  /** Optional ID of the modpack currently open for editing. */
   activeModpackId?: string;
+  /** Optional title of the modpack currently open for editing. */
   activeModpackTitle?: string;
   onOpenActiveModpack?: () => void;
+  /** Optional callback to sign the current user out. */
   onSignOut?: () => void;
 }
 
+/**
+ * Global application navigation bar featuring:
+ * - Brand logo and optional back button
+ * - Primary tab navigation (Modpacks, Search, Friends, Profile)
+ * - Sign Out action
+ * - Contextual sub-navbar indicating the currently active modpack workspace
+ */
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   onTabChange,
@@ -37,6 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
+          {/* Center Section: Main Navigation Tabs */}
           <nav className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -87,6 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </nav>
 
+          {/* Right Section: Account Actions */}
           <div className="flex items-center gap-2 text-xs">
             <button
               type="button"

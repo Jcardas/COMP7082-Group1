@@ -1,8 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
+// Read Supabase project credentials from Vite environment variables
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
+// Verify that both credentials are present and not still set to example placeholder values
 const isConfigured = Boolean(
   supabaseUrl &&
     supabaseAnonKey &&
@@ -16,4 +18,8 @@ if (!isConfigured) {
   );
 }
 
+/**
+ * Shared client-side Supabase instance, or `null` when environment variables
+ * are missing/unconfigured so callers can gracefully fall back to local/server behavior.
+ */
 export const supabase = isConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;

@@ -2,14 +2,27 @@ import React from 'react';
 import type { ModItem } from '../types/consts';
 import { formatDownloads, getModProjectUrl } from '../utils/format';
 
+/**
+ * Props for the ModCard component.
+ */
 interface ModCardProps {
+  /** Mod metadata object to display on the card. */
   mod: ModItem;
+  /** Whether this mod is already installed in the active modpack. */
   isInstalled: boolean;
+  /** Callback to add the mod to the active modpack. */
   onAdd: (mod: ModItem) => void;
+  /** Callback to remove the mod from the active modpack by its ID. */
   onRemove: (modId: string) => void;
+  /** Optional username of the collaborator who added this mod. */
   addedBy?: string;
 }
 
+/**
+ * Compact card component representing a single Minecraft mod in search results
+ * or recommendation grids, displaying its icon, source badge, summary,
+ * download count, optional AI similarity score, and add/remove controls.
+ */
 export const ModCard: React.FC<ModCardProps> = ({
   mod,
   isInstalled,
@@ -17,6 +30,7 @@ export const ModCard: React.FC<ModCardProps> = ({
   onRemove,
   addedBy,
 }) => {
+  // Resolve the external project page URL (e.g., Modrinth or CurseForge)
   const projectUrl = getModProjectUrl(mod);
 
   return (
@@ -38,6 +52,7 @@ export const ModCard: React.FC<ModCardProps> = ({
             >
               {mod.name}
             </a>
+            {/* Source badge: green for Modrinth, orange for CurseForge/other */}
             <span
               className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase ${
                 mod.source === 'modrinth'
