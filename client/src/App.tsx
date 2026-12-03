@@ -132,8 +132,6 @@ export function App() {
                 isAuthenticated={auth.isAuthenticated}
                 activeModpackId={lastModpackId || undefined}
                 activeModpackTitle={lastModpackTitle || undefined}
-                canGoBack={location.pathname !== '/'}
-                onGoBack={() => void navigate(-1)}
                 onOpenActiveModpack={() => {
                   if (lastModpackId) void navigate(`/modpack/${lastModpackId}`);
                 }}

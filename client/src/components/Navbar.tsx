@@ -9,8 +9,6 @@ interface NavbarProps {
   isAuthenticated?: boolean;
   activeModpackId?: string;
   activeModpackTitle?: string;
-  canGoBack?: boolean;
-  onGoBack?: () => void;
   onOpenActiveModpack?: () => void;
   onSignOut?: () => void;
 }
@@ -21,8 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentUser,
   activeModpackId,
   activeModpackTitle,
-  canGoBack,
-  onGoBack,
   onOpenActiveModpack,
   onSignOut,
 }) => {
@@ -39,16 +35,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img src="/MCMC.png" alt="MCMC Logo" className="h-7 w-7 object-contain" />
               <strong className="font-bold tracking-tight text-[#F8FAFC]">MCMC</strong>
             </button>
-
-            {canGoBack && onGoBack && (
-              <button
-                type="button"
-                onClick={onGoBack}
-                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-xs font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
-              >
-                &larr; Back
-              </button>
-            )}
           </div>
 
           <nav className="flex flex-wrap items-center gap-2">
@@ -138,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={onOpenActiveModpack}
                 className="cursor-pointer rounded-xl border border-[#24304A] bg-[#161D2F] px-3 py-1 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#F99EFF]"
               >
-                Open Workspace &rarr;
+                Back to Modpack &rarr;
               </button>
             )}
           </div>
