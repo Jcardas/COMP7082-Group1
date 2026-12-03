@@ -22,7 +22,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ message, modpackId }
         <button
           type="button"
           onClick={() => void navigate('/')}
-          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           Return to Modpack Dashboard
         </button>

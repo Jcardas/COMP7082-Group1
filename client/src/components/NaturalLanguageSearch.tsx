@@ -128,7 +128,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
         <button
           type="submit"
           disabled={isLoading}
-          className="cursor-pointer rounded-xl bg-[#00A9E9] px-5 py-2.5 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-5 py-2.5 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? 'Searching...' : 'Search'}
         </button>
@@ -155,7 +155,7 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
             }}
             className={`cursor-pointer rounded-xl border px-3 py-1 capitalize font-medium transition-all ${
               selectedCategory === cat
-                ? 'border-[#00A9E9] bg-[#00A9E9] text-[#F8FAFC] shadow-md hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] shadow-md hover:border-[#F99EFF] hover:bg-[#F99EFF]'
                 : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
             }`}
           >

@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onTabChange('main')}
               className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all ${
                 activeTab === 'main'
-                  ? 'border-[#00A9E9] bg-[#00A9E9] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                  ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
                   : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
               }`}
             >
@@ -55,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onTabChange('search')}
               className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all ${
                 activeTab === 'search'
-                  ? 'border-[#00A9E9] bg-[#00A9E9] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                  ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
                   : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
               }`}
             >
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onTabChange('friends')}
               className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all ${
                 activeTab === 'friends'
-                  ? 'border-[#00A9E9] bg-[#00A9E9] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                  ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
                   : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
               }`}
             >
@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onTabChange('profile')}
               className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all ${
                 activeTab === 'profile'
-                  ? 'border-[#00A9E9] bg-[#00A9E9] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                  ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] shadow-lg hover:border-[#F99EFF] hover:bg-[#F99EFF]'
                   : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
               }`}
             >

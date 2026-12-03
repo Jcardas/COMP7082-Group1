@@ -128,7 +128,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
                         <button
                           type="button"
                           onClick={() => onAcceptInvite(matchingInvite.id)}
-                          className="cursor-pointer rounded-lg bg-[#00A9E9] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
+                          className="cursor-pointer rounded-lg bg-[#1E679B] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
                         >
                           Accept Join
                         </button>
@@ -155,7 +155,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
           setInviteStatusMessage(null);
           setIsInviteOpen(true);
         }}
-        className="w-full cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+        className="w-full cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
       >
         Invite
       </button>
@@ -221,7 +221,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
                               `Invitation sent to ${friend.username}. They will be added once they accept.`
                             );
                           }}
-                          className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {alreadyJoined
                             ? 'Joined'
@@ -252,7 +252,7 @@ export const CollaborationSidebar: React.FC<CollaborationSidebarProps> = ({
                 />
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
                 >
                   Send Invite
                 </button>

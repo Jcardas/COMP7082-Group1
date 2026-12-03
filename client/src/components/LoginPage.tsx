@@ -376,7 +376,7 @@ export const LoginPage: React.FC = () => {
               disabled={loadingAction !== null || (authMode === 'signup' && !allCriteriaMet)}
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium text-sm transition-all shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-4"
               style={{
-                backgroundColor: '#00A9E9',
+                backgroundColor: '#1E679B',
                 color: '#F8FAFC',
               }}
               onMouseEnter={(e) => {
@@ -385,7 +385,7 @@ export const LoginPage: React.FC = () => {
                 }
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#00A9E9';
+                e.currentTarget.style.backgroundColor = '#1E679B';
               }}
             >
               {loadingAction === authMode ? (

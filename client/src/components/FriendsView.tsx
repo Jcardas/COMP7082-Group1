@@ -83,7 +83,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
             setFriendCode('');
             setIsAddModalOpen(true);
           }}
-          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           + Add Friend
         </button>
@@ -127,7 +127,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => void onAcceptFriendRequest(req.id)}
-                    className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
+                    className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
                   >
                     Accept
                   </button>
@@ -184,7 +184,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => void onAcceptInvite(inv.id)}
-                      className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
+                      className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
                     >
                       Accept Invite
                     </button>
@@ -244,7 +244,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                     setSelectedModpackId(modpacks[0]?.id || '');
                     setInviteMessage(null);
                   }}
-                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Invite to Modpack
                 </button>
@@ -308,7 +308,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
                 >
                   Send Friend Request
                 </button>
@@ -408,7 +408,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
                 >
                   Send Invite
                 </button>

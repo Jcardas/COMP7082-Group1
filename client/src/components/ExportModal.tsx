@@ -107,7 +107,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
             type="button"
             onClick={handleDownload}
             disabled={isExporting || modpack.mods.length === 0}
-            className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isExporting ? 'Exporting...' : 'Download ZIP'}
           </button>

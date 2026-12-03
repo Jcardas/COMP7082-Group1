@@ -78,7 +78,7 @@ export const ModCard: React.FC<ModCardProps> = ({
           <button
             type="button"
             onClick={() => onAdd(mod)}
-            className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+            className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
           >
             Add to Modpack
           </button>

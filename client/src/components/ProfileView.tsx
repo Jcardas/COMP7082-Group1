@@ -167,7 +167,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <button
           type="submit"
           disabled={isUploadingAvatar}
-          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Save Profile
         </button>
@@ -190,7 +190,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
         <button
           type="submit"
-          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           Update Email
         </button>
@@ -214,7 +214,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
         <button
           type="submit"
-          className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
         >
           Update Password
         </button>

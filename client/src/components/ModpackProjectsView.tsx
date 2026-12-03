@@ -212,7 +212,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                     onClick={() => toggleFriendInvite(f.friendCode)}
                     className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-all ${
                       isSelected
-                        ? 'border-[#00A9E9] bg-[#00A9E9] text-[#F8FAFC] hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                        ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] hover:border-[#F99EFF] hover:bg-[#F99EFF]'
                         : 'border-[#24304A] bg-[#0B0F19]/70 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
                     }`}
                   >
@@ -280,7 +280,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectModpack(activePack)}
-            className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+            className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
           >
             Return to Editing: {activePack.title} &rarr;
           </button>
@@ -320,7 +320,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleRespondInvite(inv.id, 'accept')}
-                        className="cursor-pointer rounded-xl bg-[#00A9E9] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isBusy ? 'Accepting...' : 'Accept & Join'}
                       </button>
@@ -504,7 +504,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 <button
                   type="submit"
                   disabled={isUploadingImage}
-                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Create Modpack
                 </button>
@@ -578,7 +578,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 <button
                   type="submit"
                   disabled={isUploadingImage}
-                  className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Save Changes
                 </button>

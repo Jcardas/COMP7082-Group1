@@ -85,7 +85,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
             <button
               type="button"
               onClick={onOpenExport}
-              className="cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+              className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
             >
               Export Modpack
             </button>
@@ -100,7 +100,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
           <button
             type="button"
             onClick={onGoToSearch}
-            className="mt-4 cursor-pointer rounded-xl bg-[#00A9E9] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
+            className="mt-4 cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
           >
             Go to Search
           </button>
@@ -164,7 +164,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                       onClick={() => onVoteMod(mod.id, 'yes')}
                       className={`cursor-pointer rounded-xl border px-3 py-1.5 font-medium transition-all ${
                         hasVotedYes
-                          ? 'border-[#00A9E9] bg-[#00A9E9]/20 text-[#F8FAFC] hover:border-[#F99EFF]'
+                          ? 'border-[#1E679B] bg-[#1E679B]/25 text-[#F8FAFC] hover:border-[#F99EFF]'
                           : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
                       }`}
                     >
@@ -236,7 +236,7 @@ export const ActiveModpackView: React.FC<ActiveModpackViewProps> = ({
                         />
                         <button
                           type="submit"
-                          className="cursor-pointer rounded-xl bg-[#00A9E9] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
+                          className="cursor-pointer rounded-xl bg-[#1E679B] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] transition-all hover:bg-[#F99EFF]"
                         >
                           Post
                         </button>
