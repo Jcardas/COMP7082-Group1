@@ -43,14 +43,14 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
   };
 
   return (
-    <div className="border border-neutral-800 bg-neutral-950 p-4 text-xs space-y-3">
-      <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2">
+    <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 text-xs shadow-2xl backdrop-blur-xl space-y-3.5">
+      <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2.5">
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search mods (keyword or natural language query)..."
-          className="flex-1 min-w-[220px] border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white"
+          className="flex-1 min-w-[220px] rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 text-xs text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
         />
 
         {/* Source Selector: Modrinth, CurseForge, or Both */}
@@ -69,11 +69,11 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
               limit: 10,
             });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white"
+          className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-xs text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
         >
-          <option value="both">Both (CurseForge + Modrinth)</option>
-          <option value="modrinth">Modrinth Only</option>
-          <option value="curseforge">CurseForge Only</option>
+          <option value="both" className="bg-[#161D2F]">Both (CurseForge + Modrinth)</option>
+          <option value="modrinth" className="bg-[#161D2F]">Modrinth Only</option>
+          <option value="curseforge" className="bg-[#161D2F]">CurseForge Only</option>
         </select>
 
         {/* Modloader Selector */}
@@ -92,12 +92,12 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
               limit: 10,
             });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white"
+          className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-xs text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
         >
-          <option value="forge">Forge</option>
-          <option value="fabric">Fabric</option>
-          <option value="neoforge">NeoForge</option>
-          <option value="quilt">Quilt</option>
+          <option value="forge" className="bg-[#161D2F]">Forge</option>
+          <option value="fabric" className="bg-[#161D2F]">Fabric</option>
+          <option value="neoforge" className="bg-[#161D2F]">NeoForge</option>
+          <option value="quilt" className="bg-[#161D2F]">Quilt</option>
         </select>
 
         {/* Minecraft Version Selector */}
@@ -116,10 +116,10 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
               limit: 10,
             });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-xs text-white"
+          className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-xs text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
         >
           {COMMON_MC_VERSIONS.map((v) => (
-            <option key={v} value={v}>
+            <option key={v} value={v} className="bg-[#161D2F]">
               MC {v}
             </option>
           ))}
@@ -128,15 +128,15 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
         <button
           type="submit"
           disabled={isLoading}
-          className="border border-neutral-600 bg-neutral-800 px-4 py-2 text-xs font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+          className="cursor-pointer rounded-xl bg-[#1E679B] px-5 py-2.5 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? 'Searching...' : 'Search'}
         </button>
       </form>
 
       {/* Popular Categories Filter */}
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-800 pt-2">
-        <span className="text-neutral-400 mr-1">Categories:</span>
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-[#24304A] pt-3">
+        <span className="text-[#94A3B8] mr-1">Categories:</span>
         {POPULAR_MOD_CATEGORIES.map((cat) => (
           <button
             key={cat}
@@ -153,10 +153,10 @@ export const NaturalLanguageSearch: React.FC<NaturalLanguageSearchProps> = ({
                 limit: 10,
               });
             }}
-            className={`border px-2.5 py-1 capitalize ${
+            className={`cursor-pointer rounded-xl border px-3 py-1 capitalize font-medium transition-all ${
               selectedCategory === cat
-                ? 'border-neutral-400 bg-neutral-800 text-white'
-                : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200'
+                ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] shadow-md hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                : 'border-[#24304A] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
             }`}
           >
             {cat}

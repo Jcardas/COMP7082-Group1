@@ -133,7 +133,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
         onSourceChange={onSourceChange}
       />
 
-      <div className="flex items-center justify-between text-xs text-neutral-400">
+      <div className="flex items-center justify-between text-xs text-[#94A3B8]">
         <span>
           Showing {visibleRows.length} of {searchTotal} results (Page {searchPage} of {totalPages})
         </span>
@@ -141,24 +141,24 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
       </div>
 
       {isSearching ? (
-        <div className="border border-neutral-800 bg-neutral-950 p-6 text-center text-xs text-neutral-400">
+        <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-8 text-center text-xs text-[#94A3B8] shadow-xl">
           Searching mods...
         </div>
       ) : visibleRows.length > 0 ? (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {/* 10 Rows of Entries */}
           {visibleRows.map((mod) => {
             const projectUrl = getModProjectUrl(mod);
             return (
               <div
                 key={mod.id}
-                className="flex flex-wrap items-center justify-between gap-4 border border-neutral-800 bg-neutral-950 p-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl transition-all hover:border-[#F99EFF]/60"
               >
-                <div className="flex items-start gap-3 flex-1 min-w-0">
+                <div className="flex items-start gap-3.5 flex-1 min-w-0">
                   <img
                     src={mod.iconUrl || '/MCMC.png'}
                     alt={mod.name}
-                    className="h-12 w-12 shrink-0 border border-neutral-800 bg-neutral-900 object-contain"
+                    className="h-12 w-12 shrink-0 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 object-contain"
                   />
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -166,16 +166,16 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                         href={projectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-bold text-white underline"
+                        className="cursor-pointer text-sm font-bold text-[#F8FAFC] underline transition-colors hover:text-[#F99EFF]"
                       >
                         {mod.name}
                       </a>
                       {/* Modrinth tag is green, CurseForge is orange */}
                       <span
-                        className={`border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                        className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase ${
                           mod.source === 'modrinth'
-                            ? 'border-green-700 bg-green-950 text-green-400'
-                            : 'border-orange-700 bg-orange-950 text-orange-400'
+                            ? 'border-green-700/60 bg-green-950/70 text-green-400'
+                            : 'border-orange-700/60 bg-orange-950/70 text-orange-400'
                         }`}
                       >
                         {mod.source}
@@ -183,9 +183,9 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                     </div>
 
                     {/* Description above the download count */}
-                    <p className="text-neutral-300">{mod.summary}</p>
+                    <p className="text-slate-300">{mod.summary}</p>
 
-                    <div className="text-neutral-400">
+                    <div className="text-[#94A3B8]">
                       {formatDownloads(mod.downloads)}
                       {mod.loaders && mod.loaders.length > 0
                         ? ` | Loaders: ${mod.loaders.slice(0, 3).join(', ')}`
@@ -198,7 +198,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                   <button
                     type="button"
                     onClick={() => void openAddModal(mod)}
-                    className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+                    className="cursor-pointer rounded-xl bg-[#1E679B] px-3.5 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
                   >
                     Add to Modpack
                   </button>
@@ -208,13 +208,13 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
           })}
         </div>
       ) : (
-        <div className="border border-neutral-800 bg-neutral-950 p-6 text-center text-xs text-neutral-400">
+        <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-8 text-center text-xs text-[#94A3B8] shadow-xl">
           No mods found.
         </div>
       )}
 
       {/* Pagination Widget (10 rows per page) */}
-      <div className="flex items-center justify-between border border-neutral-800 bg-neutral-950 px-4 py-2.5 text-xs">
+      <div className="flex items-center justify-between rounded-2xl border border-[#24304A] bg-[#161D2F] px-4 py-3 text-xs shadow-xl">
         <button
           type="button"
           disabled={searchPage <= 1 || isSearching}
@@ -223,13 +223,13 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
             onPageChange(prev);
             onSearch({ page: prev, limit: 10 });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-40"
+          className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-1.5 font-medium text-[#F8FAFC] transition-all enabled:hover:border-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous 10 Rows
         </button>
 
-        <span className="text-neutral-400">
-          Page <strong className="text-white">{searchPage}</strong> of {totalPages}
+        <span className="text-[#94A3B8]">
+          Page <strong className="text-[#F8FAFC]">{searchPage}</strong> of {totalPages}
         </span>
 
         <button
@@ -240,7 +240,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
             onPageChange(next);
             onSearch({ page: next, limit: 10 });
           }}
-          className="border border-neutral-700 bg-neutral-900 px-3 py-1 text-neutral-200 hover:bg-neutral-800 disabled:opacity-40"
+          className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-1.5 font-medium text-[#F8FAFC] transition-all enabled:hover:border-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next 10 Rows
         </button>
@@ -248,14 +248,14 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
 
       {/* Add to Modpack Modal */}
       {modalMod && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 space-y-4">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <strong className="text-sm text-white">Add Mod to Modpack</strong>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] p-6 text-xs text-[#F8FAFC] shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+              <strong className="text-base font-bold text-[#F8FAFC]">Add Mod to Modpack</strong>
               <button
                 type="button"
                 onClick={() => setModalMod(null)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
@@ -263,26 +263,28 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
 
             <div className="space-y-3">
               <div>
-                <p className="font-bold text-white">{modalMod.name}</p>
-                <p className="text-neutral-400">{modalMod.summary}</p>
+                <p className="font-bold text-[#F8FAFC]">{modalMod.name}</p>
+                <p className="text-[#94A3B8]">{modalMod.summary}</p>
               </div>
 
               {modpacks.length === 0 ? (
-                <div className="border border-neutral-800 bg-neutral-900 p-3 text-neutral-300">
+                <div className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3.5 text-slate-300">
                   You don&apos;t have any modpacks yet. Create a modpack or accept an invite on the
                   Modpacks page first.
                 </div>
               ) : (
                 <>
-                  <div>
-                    <label className="block text-neutral-400 mb-1">Select Target Modpack</label>
+                  <div className="space-y-1.5">
+                    <label className="block font-medium text-[#94A3B8]">
+                      Select Target Modpack
+                    </label>
                     <select
                       value={selectedPackId}
                       onChange={(e) => void handlePackSelectChange(e.target.value)}
-                      className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-white"
+                      className="w-full cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
                     >
                       {modpacks.map((pack) => (
-                        <option key={pack.id} value={pack.id}>
+                        <option key={pack.id} value={pack.id} className="bg-[#161D2F]">
                           {pack.title} (MC {pack.minecraftVersion} - {pack.modLoader.toUpperCase()})
                         </option>
                       ))}
@@ -290,7 +292,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                   </div>
 
                   {/* Compatibility Status */}
-                  <div className="border border-neutral-800 bg-neutral-900 p-2.5 space-y-1">
+                  <div className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3 space-y-1">
                     <p>
                       <strong>Compatibility Check: </strong>
                       <span className={isCompatible ? 'text-green-400' : 'text-orange-400'}>
@@ -302,14 +304,16 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                   </div>
 
                   {/* Dependencies Notice */}
-                  <div className="border border-neutral-800 bg-neutral-900 p-2.5 space-y-1">
-                    <strong className="block text-white">Required Dependencies to Install:</strong>
+                  <div className="rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3 space-y-1">
+                    <strong className="block text-[#F8FAFC]">
+                      Required Dependencies to Install:
+                    </strong>
                     {isCheckingDeps ? (
-                      <p className="text-neutral-400">Checking dependencies...</p>
+                      <p className="text-[#94A3B8]">Checking dependencies...</p>
                     ) : previewDeps.length === 0 ? (
-                      <p className="text-neutral-400">No additional required dependencies.</p>
+                      <p className="text-[#94A3B8]">No additional required dependencies.</p>
                     ) : (
-                      <ul className="list-disc list-inside text-neutral-300">
+                      <ul className="list-disc list-inside text-slate-300">
                         {previewDeps.map((dep) => (
                           <li key={dep.id}>{dep.name} (Will be automatically installed)</li>
                         ))}
@@ -320,17 +324,24 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
               )}
 
               {installNotice && (
-                <div className="border border-neutral-600 bg-neutral-900 p-2.5 text-white">
+                <div
+                  className="rounded-xl border p-3 text-xs"
+                  style={{
+                    backgroundColor: 'rgba(0, 169, 233, 0.12)',
+                    borderColor: 'rgba(0, 169, 233, 0.35)',
+                    color: '#00A9E9',
+                  }}
+                >
                   {installNotice}
                 </div>
               )}
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-neutral-800 pt-3">
+            <div className="flex justify-end gap-2 border-t border-[#24304A] pt-4">
               <button
                 type="button"
                 onClick={() => setModalMod(null)}
-                className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
@@ -338,7 +349,7 @@ export const SearchDiscoverView: React.FC<SearchDiscoverViewProps> = ({
                 type="button"
                 onClick={() => void handleConfirmAdd()}
                 disabled={isCheckingDeps || !selectedPackId}
-                className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+                className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Confirm &amp; Add Mod
               </button>
