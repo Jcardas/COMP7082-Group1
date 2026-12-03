@@ -38,6 +38,9 @@ jobs:
       - name: Run server tests
         run: npm --prefix server test
 
+      - name: Run client unit tests
+        run: npm run test:coverage --workspace=client
+
       - name: Run CD production smoke test
         run: npm run test:cd
 
