@@ -1,14 +1,26 @@
 import React from 'react';
 import type { DependencyAnalysisResult } from '../types/consts';
 
+/**
+ * Props for the DependencyViewer modal component.
+ */
 interface DependencyViewerProps {
+  /** Controls whether the dependency analysis modal is visible. */
   isOpen: boolean;
+  /** Callback to close the modal. */
   onClose: () => void;
+  /** The result of the modpack dependency analysis, or null if not yet loaded. */
   analysis: DependencyAnalysisResult | null;
+  /** Loading state indicator while dependency analysis is running. */
   isLoading: boolean;
+  /** Callback to re-run the dependency analysis check. */
   onRefresh: () => void;
 }
 
+/**
+ * Modal dialog that displays the results of a modpack dependency analysis,
+ * including overall validity status, missing dependencies, and circular dependencies.
+ */
 export const DependencyViewer: React.FC<DependencyViewerProps> = ({
   isOpen,
   onClose,
@@ -16,6 +28,7 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
   isLoading,
   onRefresh,
 }) => {
+  // Do not render anything when the modal is closed
   if (!isOpen) return null;
 
   return (
@@ -55,6 +68,7 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
                 </strong>
               </div>
 
+              {/* Missing Dependencies Section (rendered only if missing deps exist) */}
               {analysis.missingDependencies.length > 0 && (
                 <div className="space-y-2">
                   <strong className="text-[#F8FAFC]">
@@ -78,6 +92,7 @@ export const DependencyViewer: React.FC<DependencyViewerProps> = ({
                 </div>
               )}
 
+              {/* Circular Dependencies Section (rendered only if cycles are detected) */}
               {analysis.cycles.length > 0 && (
                 <div className="space-y-2">
                   <strong className="text-[#F8FAFC]">

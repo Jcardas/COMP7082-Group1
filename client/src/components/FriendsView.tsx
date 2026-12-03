@@ -1,21 +1,43 @@
 import React, { useState } from 'react';
 import type { FriendItem, FriendRequest, Modpack, ModpackInvite } from '../types/consts';
 
+/**
+ * Props for the FriendsView component.
+ */
 interface FriendsViewProps {
+  /** List of the current user's accepted friends. */
   friends: FriendItem[];
+  /** Optional list of incoming friend requests awaiting the user's response. */
   incomingFriendRequests?: FriendRequest[];
+  /** Optional list of outgoing friend requests sent by the user that are still pending. */
   outgoingFriendRequests?: FriendRequest[];
+  /** List of the user's modpacks available for inviting friends to collaborate on. */
   modpacks: Modpack[];
+  /** Optional list of incoming modpack collaboration invitations. */
   invites?: ModpackInvite[];
+  /** Async callback to send a new friend request using a target user's friend code. */
   onSendFriendRequest: (friendCode: string) => Promise<FriendRequest>;
+  /** Async callback to accept an incoming friend request by its ID. */
   onAcceptFriendRequest: (requestId: string) => Promise<FriendItem>;
+  /** Async callback to decline an incoming friend request by its ID. */
   onDeclineFriendRequest: (requestId: string) => Promise<void>;
+  /** Async callback to remove an existing friend by their ID. */
   onRemoveFriend: (id: string) => Promise<void>;
+  /** Async callback to invite a friend to collaborate on a specific modpack. */
   onInviteFriendToModpack: (modpackId: string, friendCodeOrUsername: string) => Promise<void>;
+  /** Optional async callback to accept an incoming modpack invitation by its ID. */
   onAcceptInvite?: (inviteId: string) => Promise<void>;
+  /** Optional async callback to decline an incoming modpack invitation by its ID. */
   onDeclineInvite?: (inviteId: string) => Promise<void>;
 }
 
+/**
+ * Main social management view for handling friends and collaboration invites, including:
+ * - Incoming and outgoing friend requests
+ * - Incoming modpack collaboration invitations
+ * - Friends list with profile viewing, modpack inviting, and removal actions
+ * - Modals for adding friends, viewing profiles, and inviting friends to modpacks
+ */
 export const FriendsView: React.FC<FriendsViewProps> = ({
   friends,
   incomingFriendRequests = [],
@@ -30,16 +52,24 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
   onAcceptInvite,
   onDeclineInvite,
 }) => {
+  // State for the "Add Friend" modal and request feedback banners
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [friendCode, setFriendCode] = useState('');
   const [requestStatus, setRequestStatus] = useState<string | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
 
+  // State for viewing a friend's profile modal
   const [viewingFriend, setViewingFriend] = useState<FriendItem | null>(null);
+
+  // State for the "Invite Friend to Modpack" modal
   const [invitingFriend, setInvitingFriend] = useState<FriendItem | null>(null);
   const [selectedModpackId, setSelectedModpackId] = useState<string>(modpacks[0]?.id || '');
   const [inviteMessage, setInviteMessage] = useState<string | null>(null);
 
+  /**
+   * Submits a friend request using the entered friend code.
+   * Normalizes the code to uppercase, closes the modal on success, and displays status or error feedback.
+   */
   const handleAddSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = friendCode.trim().toUpperCase();
@@ -58,6 +88,10 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
     }
   };
 
+  /**
+   * Sends a modpack collaboration invitation to the currently selected friend
+   * for the chosen modpack, then displays a confirmation message inside the modal.
+   */
   const handleInviteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!invitingFriend || !selectedModpackId) return;
@@ -89,6 +123,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
         </button>
       </div>
 
+      {/* Confirmation Banner after Sending a Friend Request */}
       {requestStatus && (
         <div
           className="rounded-xl border p-3.5 text-xs"
@@ -205,6 +240,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
         </div>
       )}
 
+      {/* Accepted Friends List (or Empty State) */}
       {friends.length === 0 ? (
         <div className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-8 text-center text-xs text-[#94A3B8] shadow-xl">
           No friends added yet.
@@ -228,6 +264,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                 </div>
               </div>
 
+              {/* Friend Action Buttons */}
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"

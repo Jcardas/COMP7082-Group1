@@ -2,19 +2,37 @@ import React, { useState } from 'react';
 import { exportModpackZip } from '../services/api';
 import type { Modpack } from '../types/consts';
 
+/**
+ * Props for the ExportModal component.
+ */
 interface ExportModalProps {
+  /** Controls whether the export modal is visible. */
   isOpen: boolean;
+  /** Callback to close the modal. */
   onClose: () => void;
+  /** The modpack object to be exported. */
   modpack: Modpack;
 }
 
+/**
+ * Modal dialog allowing users to review modpack metadata, choose an export format
+ * (CurseForge or Modrinth), and download the generated modpack archive.
+ */
 export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpack }) => {
+  // Selected archive format for export
   const [format, setFormat] = useState<'curseforge' | 'modrinth'>('curseforge');
+  // Tracks whether the export API request is currently in progress
   const [isExporting, setIsExporting] = useState(false);
+  // Displays a confirmation banner once the download has been triggered
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
+  // Do not render anything when the modal is closed
   if (!isOpen) return null;
 
+  /**
+   * Requests the exported modpack ZIP from the backend, creates a temporary
+   * object URL, and programmatically triggers a browser file download.
+   */
   const handleDownload = async () => {
     try {
       setIsExporting(true);
@@ -24,9 +42,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, modpa
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
+      // Sanitize modpack title to create a filesystem-safe filename
       a.download = `${modpack.title.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}_${modpack.minecraftVersion}_${format}.zip`;
       document.body.appendChild(a);
       a.click();
+      // Clean up the temporary object URL and anchor element
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 

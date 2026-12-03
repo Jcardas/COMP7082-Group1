@@ -8,8 +8,16 @@ import type {
   ModpackInvite,
 } from '../types/consts';
 
+// Base path for all backend REST API requests (proxied by Vite in development)
 const BASE_URL = '/api';
 
+// =============================================================================
+// Custom API Error Types
+// =============================================================================
+
+/**
+ * Thrown when a requested modpack cannot be found on the server (HTTP 404).
+ */
 export class ModpackNotFoundError extends Error {
   status = 404;
   constructor(id: string) {
@@ -18,6 +26,9 @@ export class ModpackNotFoundError extends Error {
   }
 }
 
+/**
+ * Thrown when the current user lacks permission to view or edit a modpack (HTTP 403).
+ */
 export class ModpackAccessError extends Error {
   status = 403;
   constructor(id: string) {
@@ -26,6 +37,13 @@ export class ModpackAccessError extends Error {
   }
 }
 
+// =============================================================================
+// Types & Internal Helpers
+// =============================================================================
+
+/**
+ * Query and filter parameters accepted by the mod search endpoint.
+ */
 export interface SearchFilterOptions {
   query?: string;
   loader?: string;
@@ -36,6 +54,10 @@ export interface SearchFilterOptions {
   limit?: number;
 }
 
+/**
+ * Attempts to extract a human-readable error message from a failed JSON response,
+ * falling back to the provided default string if parsing fails.
+ */
 async function parseErrorMessage(res: Response, fallback: string): Promise<string> {
   try {
     const data = (await res.json()) as { error?: string; message?: string };
@@ -45,6 +67,13 @@ async function parseErrorMessage(res: Response, fallback: string): Promise<strin
   }
 }
 
+// =============================================================================
+// System, User & Media Endpoints
+// =============================================================================
+
+/**
+ * Checks backend server availability and the status of configured external services.
+ */
 export async function checkServerHealth(): Promise<{
   status: string;
   timestamp: string;
@@ -55,6 +84,10 @@ export async function checkServerHealth(): Promise<{
   return res.json();
 }
 
+/**
+ * Synchronizes the authenticated user's profile metadata with the backend database.
+ * Failures are swallowed because this sync is non-fatal.
+ */
 export async function syncUserToServer(payload: {
   userId: string;
   username: string;
@@ -72,6 +105,9 @@ export async function syncUserToServer(payload: {
   }
 }
 
+/**
+ * Permanently deletes a user's account data on the backend server.
+ */
 export async function deleteAccountApi(userId: string): Promise<void> {
   const res = await fetch(`${BASE_URL}/account`, {
     method: 'DELETE',
@@ -83,6 +119,10 @@ export async function deleteAccountApi(userId: string): Promise<void> {
   }
 }
 
+/**
+ * Reads a browser File as a base64 data URL, uploads it to `/api/upload`,
+ * and returns the hosted image URL.
+ */
 export async function uploadImageFile(file: File): Promise<string> {
   const dataBase64 = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
@@ -109,6 +149,14 @@ export async function uploadImageFile(file: File): Promise<string> {
   return data.url;
 }
 
+// =============================================================================
+// Mod Discovery, Dependencies & Recommendations
+// =============================================================================
+
+/**
+ * Searches for Minecraft mods across Modrinth and/or CurseForge using either
+ * a plain query string or a full SearchFilterOptions object.
+ */
 export async function searchMods(
   queryOrOptions: string | SearchFilterOptions,
   loader = 'forge',
@@ -140,6 +188,10 @@ export async function searchMods(
   return res.json();
 }
 
+/**
+ * Resolves required dependencies for a single mod targeting a specific loader and Minecraft version.
+ * Returns an empty array if the request fails.
+ */
 export async function resolveModDependencies(
   mod: ModItem,
   loader = 'forge',
@@ -155,6 +207,10 @@ export async function resolveModDependencies(
   return data.dependencies || [];
 }
 
+/**
+ * Runs a full dependency graph analysis (missing dependencies and cycles)
+ * across an entire list of installed mods.
+ */
 export async function analyzeDependencies(mods: ModItem[]): Promise<DependencyAnalysisResult> {
   const res = await fetch(`${BASE_URL}/analyze-dependencies`, {
     method: 'POST',
@@ -165,6 +221,10 @@ export async function analyzeDependencies(mods: ModItem[]): Promise<DependencyAn
   return res.json();
 }
 
+/**
+ * Fetches smart mod recommendations based on the currently installed mods,
+ * modloader, and Minecraft version.
+ */
 export async function getRecommendations(
   mods: ModItem[],
   loader = 'forge',
@@ -180,6 +240,9 @@ export async function getRecommendations(
   return data.recommendations || [];
 }
 
+/**
+ * Requests a downloadable modpack archive (CurseForge or Modrinth format) as a binary Blob.
+ */
 export async function exportModpackZip(modpack: Modpack, format = 'curseforge'): Promise<Blob> {
   const res = await fetch(`${BASE_URL}/modpacks/${modpack.id}/export`, {
     method: 'POST',
@@ -190,6 +253,13 @@ export async function exportModpackZip(modpack: Modpack, format = 'curseforge'):
   return res.blob();
 }
 
+// =============================================================================
+// Modpack CRUD & Mod Management
+// =============================================================================
+
+/**
+ * Lists all modpacks owned by or shared with the specified user.
+ */
 export async function listModpacks(userId?: string, username?: string): Promise<Modpack[]> {
   const params = new URLSearchParams();
   if (userId) params.set('userId', userId);
@@ -201,6 +271,10 @@ export async function listModpacks(userId?: string, username?: string): Promise<
   return data.modpacks || [];
 }
 
+/**
+ * Fetches a single modpack by ID.
+ * Throws ModpackNotFoundError on 404 and ModpackAccessError on 403.
+ */
 export async function getModpack(
   id: string,
   userId?: string,
@@ -221,6 +295,9 @@ export async function getModpack(
   return res.json();
 }
 
+/**
+ * Creates a new modpack project on the server.
+ */
 export async function createModpack(payload: {
   title: string;
   description?: string;
@@ -241,6 +318,9 @@ export async function createModpack(payload: {
   return res.json();
 }
 
+/**
+ * Partially updates an existing modpack's metadata, mod list, or invite list.
+ */
 export async function updateModpack(
   id: string,
   payload: Partial<Modpack> & { userId?: string }
@@ -254,6 +334,9 @@ export async function updateModpack(
   return res.json();
 }
 
+/**
+ * Adds a single mod to a modpack's persisted mod list.
+ */
 export async function addModToPackApi(
   modpackId: string,
   mod: ModItem,
@@ -271,6 +354,9 @@ export async function addModToPackApi(
   return res.json();
 }
 
+/**
+ * Removes a single mod from a modpack on the server.
+ */
 export async function removeModFromPackApi(
   modpackId: string,
   modId: string,
@@ -286,6 +372,9 @@ export async function removeModFromPackApi(
   if (!res.ok) throw new Error('Failed to remove mod from modpack');
 }
 
+/**
+ * Records or toggles a 'yes'/'no' vote on a mod and returns the updated vote tally.
+ */
 export async function voteModApi(
   modpackId: string,
   modId: string,
@@ -314,6 +403,9 @@ export async function voteModApi(
   return res.json();
 }
 
+/**
+ * Persists a new comment on a specific mod within a modpack.
+ */
 export async function commentModApi(
   modpackId: string,
   modId: string,
@@ -342,6 +434,9 @@ export async function commentModApi(
   return res.json();
 }
 
+/**
+ * Deletes a modpack project by ID.
+ */
 export async function deleteModpack(id: string, userId?: string): Promise<void> {
   const query = userId ? `?userId=${encodeURIComponent(userId)}` : '';
   const res = await fetch(`${BASE_URL}/modpacks/${id}${query}`, {
@@ -350,6 +445,13 @@ export async function deleteModpack(id: string, userId?: string): Promise<void> 
   if (!res.ok) throw new Error(await parseErrorMessage(res, 'Failed to delete modpack'));
 }
 
+// =============================================================================
+// Modpack Invitations
+// =============================================================================
+
+/**
+ * Sends a collaboration invitation to another user for a specific modpack.
+ */
 export async function sendModpackInvite(
   modpackId: string,
   payload: {
@@ -368,6 +470,9 @@ export async function sendModpackInvite(
   return res.json();
 }
 
+/**
+ * Lists pending modpack invitations matching the user's username, friend code, or user ID.
+ */
 export async function listModpackInvites(params?: {
   user?: string;
   friendCode?: string;
@@ -384,6 +489,9 @@ export async function listModpackInvites(params?: {
   return data.invites || [];
 }
 
+/**
+ * Accepts a pending modpack invitation and returns the updated invite and modpack.
+ */
 export async function acceptModpackInvite(
   inviteId: string,
   payload: { userId?: string; username?: string }
@@ -397,6 +505,9 @@ export async function acceptModpackInvite(
   return res.json();
 }
 
+/**
+ * Declines a pending modpack invitation.
+ */
 export async function declineModpackInvite(
   inviteId: string,
   payload?: { userId?: string; username?: string }
@@ -410,6 +521,13 @@ export async function declineModpackInvite(
   return res.json();
 }
 
+// =============================================================================
+// Friends & Friend Requests
+// =============================================================================
+
+/**
+ * Lists all accepted friends for the given user ID.
+ */
 export async function listFriends(userId?: string): Promise<FriendItem[]> {
   if (!userId) return [];
   const res = await fetch(`${BASE_URL}/friends?userId=${encodeURIComponent(userId)}`);
@@ -418,6 +536,9 @@ export async function listFriends(userId?: string): Promise<FriendItem[]> {
   return data.friends || [];
 }
 
+/**
+ * Lists both incoming and outgoing pending friend requests for the given user ID.
+ */
 export async function listFriendRequests(userId?: string): Promise<{
   incoming: FriendRequest[];
   outgoing: FriendRequest[];
@@ -428,6 +549,9 @@ export async function listFriendRequests(userId?: string): Promise<{
   return res.json();
 }
 
+/**
+ * Sends a new friend request to another user identified by their friend code.
+ */
 export async function sendFriendRequest(payload: {
   fromUserId: string;
   fromUsername: string;
@@ -445,6 +569,9 @@ export async function sendFriendRequest(payload: {
   return res.json();
 }
 
+/**
+ * Accepts an incoming friend request and returns the newly established friend record.
+ */
 export async function acceptFriendRequest(
   requestId: string,
   userId: string
@@ -460,6 +587,9 @@ export async function acceptFriendRequest(
   return res.json();
 }
 
+/**
+ * Declines an incoming friend request.
+ */
 export async function declineFriendRequest(
   requestId: string,
   userId: string
@@ -475,6 +605,9 @@ export async function declineFriendRequest(
   return res.json();
 }
 
+/**
+ * Removes an existing friend relationship by its ID.
+ */
 export async function removeFriend(id: string): Promise<void> {
   const res = await fetch(`${BASE_URL}/friends/${id}`, {
     method: 'DELETE',
