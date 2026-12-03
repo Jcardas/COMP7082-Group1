@@ -175,21 +175,21 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
   const activePack = modpacks.find((p) => p.id === activeModpackId);
 
   const renderCollaboratorInviteSection = (isEdit = false) => (
-    <div className="space-y-2.5 border border-neutral-800 bg-neutral-900/40 p-3">
+    <div className="space-y-2.5 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3.5">
       <div className="flex items-center justify-between">
-        <label className="font-bold text-neutral-200">Invite Collaborators</label>
-        <span className="text-[11px] text-neutral-400">Accepts invite before joining</span>
+        <label className="font-semibold text-[#F8FAFC]">Invite Collaborators</label>
+        <span className="text-[11px] text-[#94A3B8]">Accepts invite before joining</span>
       </div>
 
       {/* Clean Friends List */}
-      <div className="space-y-1">
-        <span className="block text-[11px] text-neutral-400">From Your Friends</span>
+      <div className="space-y-1.5">
+        <span className="block text-[11px] text-[#94A3B8]">From Your Friends</span>
         {friends.length === 0 ? (
-          <p className="border border-neutral-800 bg-neutral-950 px-2.5 py-2 text-neutral-500">
+          <p className="rounded-xl border border-[#24304A] bg-[#161D2F]/60 px-3 py-2 text-[#94A3B8]">
             No friends added yet. Use a friend code below to invite someone.
           </p>
         ) : (
-          <div className="max-h-32 overflow-y-auto border border-neutral-800 bg-neutral-950 divide-y divide-neutral-800">
+          <div className="max-h-32 overflow-y-auto rounded-xl border border-[#24304A] bg-[#161D2F]/60 divide-y divide-[#24304A]">
             {friends.map((f) => {
               const isSelected = selectedInviteCodes.some(
                 (c) =>
@@ -199,21 +199,21 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
               return (
                 <div
                   key={f.id}
-                  className="flex items-center justify-between px-2.5 py-1.5"
+                  className="flex items-center justify-between px-3 py-2"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-bold text-white truncate">{f.username}</span>
-                    <span className="font-mono text-[10px] text-neutral-500">
+                    <span className="font-semibold text-[#F8FAFC] truncate">{f.username}</span>
+                    <span className="font-mono text-[10px] text-[#94A3B8]">
                       {f.friendCode}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => toggleFriendInvite(f.friendCode)}
-                    className={`border px-2 py-0.5 text-[11px] ${
+                    className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-all ${
                       isSelected
-                        ? 'border-neutral-400 bg-neutral-800 font-bold text-white'
-                        : 'border-neutral-700 bg-neutral-900 text-neutral-300 hover:bg-neutral-800'
+                        ? 'border-[#1E679B] bg-[#1E679B] text-[#F8FAFC] hover:border-[#F99EFF] hover:bg-[#F99EFF]'
+                        : 'border-[#24304A] bg-[#0B0F19]/70 text-[#94A3B8] hover:border-[#F99EFF] hover:text-[#F8FAFC]'
                     }`}
                   >
                     {isSelected ? 'Invited ✓' : '+ Invite'}
@@ -226,20 +226,20 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
       </div>
 
       {/* Invite by Friend Code */}
-      <div className="space-y-1 pt-1">
-        <span className="block text-[11px] text-neutral-400">Invite by Friend Code</span>
-        <div className="flex gap-1.5">
+      <div className="space-y-1.5 pt-1">
+        <span className="block text-[11px] text-[#94A3B8]">Invite by Friend Code</span>
+        <div className="flex gap-2">
           <input
             type="text"
             value={inviteCodeInput}
             onChange={(e) => setInviteCodeInput(e.target.value)}
             placeholder="Enter friend code (e.g. MCMC-4821)..."
-            className="flex-1 border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 font-mono text-white"
+            className="flex-1 rounded-xl border border-[#24304A] bg-[#161D2F] px-3 py-2 font-mono text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
           />
           <button
             type="button"
             onClick={handleAddInviteCode}
-            className="border border-neutral-700 bg-neutral-800 px-3 py-1.5 font-bold text-white hover:bg-neutral-700"
+            className="cursor-pointer rounded-xl border border-[#24304A] bg-[#161D2F] px-3.5 py-2 font-medium text-[#F8FAFC] transition-all hover:border-[#F99EFF]"
           >
             {isEdit ? 'Add Invite' : 'Invite'}
           </button>
@@ -252,7 +252,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
           {selectedInviteCodes.map((code) => (
             <span
               key={code}
-              className="inline-flex items-center gap-1.5 border border-neutral-700 bg-neutral-900 px-2 py-0.5 text-[11px] text-neutral-200"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#24304A] bg-[#161D2F] px-2.5 py-1 text-[11px] text-[#F8FAFC]"
             >
               <span>{formatInviteDisplay(code)}</span>
               <button
@@ -260,7 +260,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                 onClick={() =>
                   setSelectedInviteCodes((prev) => prev.filter((item) => item !== code))
                 }
-                className="text-neutral-400 hover:text-white"
+                className="cursor-pointer text-[#94A3B8] transition-colors hover:text-[#F99EFF]"
                 aria-label={`Remove ${code}`}
               >
                 &times;
@@ -273,14 +273,14 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
   );
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-2">
-        <h1 className="text-lg font-bold text-white">Modpacks</h1>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24304A] pb-3">
+        <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">Modpacks</h1>
         {activePack && (
           <button
             type="button"
             onClick={() => onSelectModpack(activePack)}
-            className="border border-neutral-600 bg-neutral-800 px-3 py-1 text-xs font-bold text-white hover:bg-neutral-700"
+            className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 text-xs font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
           >
             Return to Editing: {activePack.title} &rarr;
           </button>
@@ -291,36 +291,36 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
       {invites.length > 0 && (
         <div
           data-testid="pending-modpack-invites"
-          className="border border-neutral-700 bg-neutral-950 p-3 text-xs space-y-2"
+          className="rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl space-y-2.5"
         >
-          <strong className="text-white block">Pending Modpack Invitations</strong>
+          <strong className="text-sm text-[#F8FAFC] block">Pending Modpack Invitations</strong>
           {inviteError && (
-            <div className="border border-red-800 bg-red-950/50 px-2.5 py-1.5 text-red-300">
+            <div className="rounded-xl border border-red-500/30 bg-red-900/40 px-3 py-2 text-red-300">
               {inviteError}
             </div>
           )}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {invites.map((inv) => {
               const isBusy = respondingInviteId === inv.id;
               return (
                 <div
                   key={inv.id}
                   data-testid={`modpack-invite-${inv.id}`}
-                  className="flex flex-wrap items-center justify-between gap-2 border border-neutral-800 bg-neutral-900 p-2"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3"
                 >
                   <div>
-                    <span className="font-bold text-white">{inv.modpackTitle}</span>{' '}
-                    <span className="text-neutral-400">
+                    <span className="font-semibold text-[#F8FAFC]">{inv.modpackTitle}</span>{' '}
+                    <span className="text-[#94A3B8]">
                       — Invited by {inv.invitedBy}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     {onAcceptInvite && (
                       <button
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleRespondInvite(inv.id, 'accept')}
-                        className="border border-neutral-600 bg-neutral-800 px-2.5 py-1 font-bold text-white hover:bg-neutral-700 disabled:opacity-50"
+                        className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isBusy ? 'Accepting...' : 'Accept & Join'}
                       </button>
@@ -330,7 +330,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleRespondInvite(inv.id, 'decline')}
-                        className="border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-400 hover:bg-neutral-900 disabled:opacity-50"
+                        className="cursor-pointer rounded-xl border border-[#24304A] bg-[#161D2F] px-3 py-1.5 font-medium text-[#94A3B8] transition-all enabled:hover:border-[#F99EFF] enabled:hover:text-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         Decline
                       </button>
@@ -351,41 +351,41 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
             <div
               key={pack.id}
               onClick={() => onSelectModpack(pack)}
-              className="group relative flex cursor-pointer flex-col justify-between border border-neutral-800 bg-neutral-950 p-4 hover:border-neutral-600"
+              className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-[#24304A] bg-[#161D2F] p-5 shadow-xl transition-all hover:border-[#F99EFF]"
             >
               {/* Hover Edit and Delete buttons */}
-              <div className="invisible absolute right-2 top-2 flex gap-1 group-hover:visible">
+              <div className="invisible absolute right-3 top-3 flex gap-1.5 group-hover:visible">
                 <button
                   type="button"
                   onClick={(e) => openEditModal(pack, e)}
-                  className="border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 hover:bg-neutral-800"
+                  className="cursor-pointer rounded-lg border border-[#24304A] bg-[#0B0F19]/80 px-2.5 py-1 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#F99EFF]"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteClick(pack.id, e)}
-                  className="border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 hover:bg-neutral-800"
+                  className="cursor-pointer rounded-lg border border-[#24304A] bg-[#0B0F19]/80 px-2.5 py-1 text-xs font-medium text-red-300 transition-all hover:border-red-400/60 hover:bg-red-900/40"
                 >
                   Delete
                 </button>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <img
                   src={pack.imageUrl || '/MCMC.png'}
                   alt={pack.title}
-                  className="h-12 w-12 border border-neutral-800 bg-neutral-900 object-contain"
+                  className="h-12 w-12 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 object-contain p-0.5"
                 />
-                <div>
-                  <h2 className="font-bold text-white">{pack.title}</h2>
-                  <p className="text-xs text-neutral-400">
+                <div className="min-w-0">
+                  <h2 className="truncate font-bold text-[#F8FAFC]">{pack.title}</h2>
+                  <p className="text-xs text-[#94A3B8]">
                     MC {pack.minecraftVersion} | {pack.modLoader.toUpperCase()}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-neutral-800 pt-2 text-xs text-neutral-400">
+              <div className="mt-4 flex items-center justify-between border-t border-[#24304A] pt-3 text-xs text-[#94A3B8]">
                 <span>{pack.mods.length} Mods</span>
                 <span>
                   {cleanCollaborators.length} Collaborator{cleanCollaborators.length === 1 ? '' : 's'}
@@ -402,7 +402,7 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
         <button
           type="button"
           onClick={openCreateModal}
-          className="flex min-h-[120px] flex-col items-center justify-center border border-dashed border-neutral-700 bg-neutral-950 p-4 text-sm font-bold text-neutral-300 hover:border-neutral-500 hover:text-white"
+          className="flex min-h-[132px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#24304A] bg-[#161D2F]/60 p-5 text-sm font-semibold text-[#94A3B8] shadow-xl transition-all hover:border-[#F99EFF] hover:bg-[#161D2F] hover:text-[#F8FAFC]"
         >
           + Create New Modpack
         </button>
@@ -410,81 +410,81 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
 
       {/* Create Modpack Modal */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <strong className="text-sm text-white">Create New Modpack</strong>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] p-6 text-xs text-[#F8FAFC] shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+              <strong className="text-base font-bold text-[#F8FAFC]">Create New Modpack</strong>
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
             </div>
 
-            <form onSubmit={handleCreateSubmit} className="mt-3 space-y-3">
-              <div>
-                <label className="block text-neutral-400 mb-1">Modpack Name</label>
+            <form onSubmit={handleCreateSubmit} className="mt-4 space-y-4">
+              <div className="space-y-1.5">
+                <label className="block font-medium text-[#94A3B8]">Modpack Name</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter modpack name..."
-                  className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                  className="w-full rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-neutral-400 mb-1">Minecraft Version</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label className="block font-medium text-[#94A3B8]">Minecraft Version</label>
                   <select
                     value={mcVersion}
                     onChange={(e) => setMcVersion(e.target.value)}
-                    className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                    className="w-full cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
                   >
                     {COMMON_MC_VERSIONS.map((v) => (
-                      <option key={v} value={v}>
+                      <option key={v} value={v} className="bg-[#161D2F]">
                         {v}
                       </option>
                     ))}
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-neutral-400 mb-1">Modloader</label>
+                <div className="space-y-1.5">
+                  <label className="block font-medium text-[#94A3B8]">Modloader</label>
                   <select
                     value={modLoader}
                     onChange={(e) => setModLoader(e.target.value as Modpack['modLoader'])}
-                    className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                    className="w-full cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-2.5 text-[#F8FAFC] outline-none transition-all hover:border-[#F99EFF] focus:border-[#F99EFF]"
                   >
-                    <option value="forge">Forge</option>
-                    <option value="fabric">Fabric</option>
-                    <option value="neoforge">NeoForge</option>
-                    <option value="quilt">Quilt</option>
+                    <option value="forge" className="bg-[#161D2F]">Forge</option>
+                    <option value="fabric" className="bg-[#161D2F]">Fabric</option>
+                    <option value="neoforge" className="bg-[#161D2F]">NeoForge</option>
+                    <option value="quilt" className="bg-[#161D2F]">Quilt</option>
                   </select>
                 </div>
               </div>
 
               {/* Modpack Image File Upload */}
-              <div>
-                <label className="block text-neutral-400 mb-1">Modpack Picture</label>
-                <div className="flex items-center gap-3 border border-neutral-800 bg-neutral-900/50 p-2">
+              <div className="space-y-1.5">
+                <label className="block font-medium text-[#94A3B8]">Modpack Picture</label>
+                <div className="flex items-center gap-3 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3">
                   <img
                     src={imageUrl || '/MCMC.png'}
                     alt="Modpack preview"
-                    className="h-12 w-12 shrink-0 border border-neutral-700 bg-neutral-900 object-contain"
+                    className="h-12 w-12 shrink-0 rounded-xl border border-[#24304A] bg-[#161D2F] object-contain"
                   />
                   <div className="flex-1 space-y-1">
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
                       onChange={(e) => void handleImageFileChange(e)}
-                      className="block w-full text-[11px] text-neutral-300 file:mr-2 file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white hover:file:bg-neutral-700"
+                      className="block w-full cursor-pointer text-[11px] text-[#94A3B8] file:mr-2.5 file:cursor-pointer file:rounded-lg file:border file:border-[#24304A] file:bg-[#161D2F] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#F8FAFC] file:transition-all hover:file:border-[#F99EFF]"
                     />
                     {isUploadingImage && (
-                      <p className="text-[11px] text-neutral-400">Uploading image...</p>
+                      <p className="text-[11px] text-[#00A9E9]">Uploading image...</p>
                     )}
                     {uploadError && <p className="text-[11px] text-red-400">{uploadError}</p>}
                   </div>
@@ -493,18 +493,18 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
 
               {renderCollaboratorInviteSection(false)}
 
-              <div className="flex justify-end gap-2 border-t border-neutral-800 pt-3">
+              <div className="flex justify-end gap-2 border-t border-[#24304A] pt-4">
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                  className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUploadingImage}
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Create Modpack
                 </button>
@@ -516,49 +516,49 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
 
       {/* Edit Modpack Modal */}
       {editingPack && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md border border-neutral-700 bg-neutral-950 p-4 text-xs text-neutral-200 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <strong className="text-sm text-white">Edit Modpack</strong>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F19]/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#24304A] bg-[#161D2F] p-6 text-xs text-[#F8FAFC] shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#24304A] pb-3">
+              <strong className="text-base font-bold text-[#F8FAFC]">Edit Modpack</strong>
               <button
                 type="button"
                 onClick={() => setEditingPack(null)}
-                className="border border-neutral-700 bg-neutral-900 px-2 py-1"
+                className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
               >
                 Close
               </button>
             </div>
 
-            <form onSubmit={handleEditSubmit} className="mt-3 space-y-3">
-              <div>
-                <label className="block text-neutral-400 mb-1">Modpack Name</label>
+            <form onSubmit={handleEditSubmit} className="mt-4 space-y-4">
+              <div className="space-y-1.5">
+                <label className="block font-medium text-[#94A3B8]">Modpack Name</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-white"
+                  className="w-full rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3.5 py-2.5 text-[#F8FAFC] outline-none transition-all focus:border-[#F99EFF]"
                 />
               </div>
 
               {/* Modpack Image File Upload */}
-              <div>
-                <label className="block text-neutral-400 mb-1">Modpack Picture</label>
-                <div className="flex items-center gap-3 border border-neutral-800 bg-neutral-900/50 p-2">
+              <div className="space-y-1.5">
+                <label className="block font-medium text-[#94A3B8]">Modpack Picture</label>
+                <div className="flex items-center gap-3 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 p-3">
                   <img
                     src={imageUrl || '/MCMC.png'}
                     alt="Modpack preview"
-                    className="h-12 w-12 shrink-0 border border-neutral-700 bg-neutral-900 object-contain"
+                    className="h-12 w-12 shrink-0 rounded-xl border border-[#24304A] bg-[#161D2F] object-contain"
                   />
                   <div className="flex-1 space-y-1">
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
                       onChange={(e) => void handleImageFileChange(e)}
-                      className="block w-full text-[11px] text-neutral-300 file:mr-2 file:border file:border-neutral-700 file:bg-neutral-800 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white hover:file:bg-neutral-700"
+                      className="block w-full cursor-pointer text-[11px] text-[#94A3B8] file:mr-2.5 file:cursor-pointer file:rounded-lg file:border file:border-[#24304A] file:bg-[#161D2F] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#F8FAFC] file:transition-all hover:file:border-[#F99EFF]"
                     />
                     {isUploadingImage && (
-                      <p className="text-[11px] text-neutral-400">Uploading image...</p>
+                      <p className="text-[11px] text-[#00A9E9]">Uploading image...</p>
                     )}
                     {uploadError && <p className="text-[11px] text-red-400">{uploadError}</p>}
                   </div>
@@ -567,18 +567,18 @@ export const ModpackProjectsView: React.FC<ModpackProjectsViewProps> = ({
 
               {renderCollaboratorInviteSection(true)}
 
-              <div className="flex justify-end gap-2 border-t border-neutral-800 pt-3">
+              <div className="flex justify-end gap-2 border-t border-[#24304A] pt-4">
                 <button
                   type="button"
                   onClick={() => setEditingPack(null)}
-                  className="border border-neutral-700 bg-neutral-900 px-3 py-1.5"
+                  className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-4 py-2 font-medium text-[#94A3B8] transition-all hover:border-[#F99EFF] hover:text-[#F8FAFC]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUploadingImage}
-                  className="border border-neutral-600 bg-neutral-800 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                  className="cursor-pointer rounded-xl bg-[#1E679B] px-4 py-2 font-medium text-[#F8FAFC] shadow-lg transition-all enabled:hover:bg-[#F99EFF] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Save Changes
                 </button>

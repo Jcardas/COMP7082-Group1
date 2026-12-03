@@ -20,12 +20,12 @@ export const ModCard: React.FC<ModCardProps> = ({
   const projectUrl = getModProjectUrl(mod);
 
   return (
-    <div className="flex flex-col justify-between border border-neutral-800 bg-neutral-950 p-3 text-xs">
+    <div className="flex flex-col justify-between rounded-2xl border border-[#24304A] bg-[#161D2F] p-4 text-xs shadow-xl transition-all hover:border-[#F99EFF]/60">
       <div className="flex items-start gap-3">
         <img
           src={mod.iconUrl || '/MCMC.png'}
           alt={mod.name}
-          className="h-12 w-12 shrink-0 border border-neutral-800 bg-neutral-900 object-contain"
+          className="h-12 w-12 shrink-0 rounded-xl border border-[#24304A] bg-[#0B0F19]/60 object-contain"
         />
 
         <div className="flex-1 min-w-0 space-y-1.5">
@@ -34,15 +34,15 @@ export const ModCard: React.FC<ModCardProps> = ({
               href={projectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-white underline"
+              className="cursor-pointer font-bold text-[#F8FAFC] underline transition-colors hover:text-[#F99EFF]"
             >
               {mod.name}
             </a>
             <span
-              className={`border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+              className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase ${
                 mod.source === 'modrinth'
-                  ? 'border-green-700 bg-green-950 text-green-400'
-                  : 'border-orange-700 bg-orange-950 text-orange-400'
+                  ? 'border-green-700/60 bg-green-950/70 text-green-400'
+                  : 'border-orange-700/60 bg-orange-950/70 text-orange-400'
               }`}
             >
               {mod.source}
@@ -50,9 +50,9 @@ export const ModCard: React.FC<ModCardProps> = ({
           </div>
 
           {/* Description above the download count */}
-          <p className="text-neutral-300 line-clamp-2">{mod.summary}</p>
+          <p className="text-slate-300 line-clamp-2">{mod.summary}</p>
 
-          <div className="text-neutral-400">
+          <div className="text-[#94A3B8]">
             {formatDownloads(mod.downloads)}
             {typeof mod.similarity === 'number' && mod.similarity > 0
               ? ` | Match: ${Math.round(mod.similarity * 100)}%`
@@ -61,8 +61,8 @@ export const ModCard: React.FC<ModCardProps> = ({
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-neutral-800 pt-2">
-        <span className="text-neutral-500">
+      <div className="mt-3 flex items-center justify-between border-t border-[#24304A] pt-2.5">
+        <span className="text-[#94A3B8]">
           {addedBy ? `By ${addedBy}` : mod.loaders?.slice(0, 2).join(', ') || 'Universal'}
         </span>
 
@@ -70,7 +70,7 @@ export const ModCard: React.FC<ModCardProps> = ({
           <button
             type="button"
             onClick={() => onRemove(mod.id)}
-            className="border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-neutral-300 hover:bg-neutral-800"
+            className="cursor-pointer rounded-xl border border-[#24304A] bg-[#0B0F19]/60 px-3 py-1.5 font-medium text-red-300 transition-all hover:border-red-400/50 hover:bg-red-900/30"
           >
             Remove
           </button>
@@ -78,7 +78,7 @@ export const ModCard: React.FC<ModCardProps> = ({
           <button
             type="button"
             onClick={() => onAdd(mod)}
-            className="border border-neutral-600 bg-neutral-800 px-2.5 py-1 text-white hover:bg-neutral-700"
+            className="cursor-pointer rounded-xl bg-[#1E679B] px-3 py-1.5 font-medium text-[#F8FAFC] shadow-lg transition-all hover:bg-[#F99EFF]"
           >
             Add to Modpack
           </button>

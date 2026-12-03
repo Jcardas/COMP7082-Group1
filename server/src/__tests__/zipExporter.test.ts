@@ -173,6 +173,81 @@ describe('Zip Exporter Service - Manifests & Stream Pipeline', () => {
       });
     });
 
+    it('uses pre-resolved file hashes and metadata without calling Modrinth version API', async () => {
+      const preResolvedMod: any = {
+        id: 'modrinth-lithium',
+        externalModId: 'gvQqBUqZ',
+        source: 'modrinth',
+        slug: 'lithium',
+        name: 'Lithium',
+        filename: 'lithium-fabric-mc1.20.1-0.11.2.jar',
+        downloadUrl: 'https://cdn.modrinth.com/data/gvQqBUqZ/versions/1/lithium.jar',
+        fileSize: 512000,
+        hashes: {
+          sha1: MOCK_SHA1,
+          sha512: MOCK_SHA512,
+        },
+        clientEnv: 'optional',
+        serverEnv: 'required',
+      };
+
+      const resolved = await resolveModrinthPackFile(preResolvedMod, 'fabric', '1.20.1');
+
+      expect(modrinthService.getModrinthProjectVersions).not.toHaveBeenCalled();
+      expect(resolved).toEqual({
+        path: 'mods/lithium-fabric-mc1.20.1-0.11.2.jar',
+        hashes: { sha1: MOCK_SHA1, sha512: MOCK_SHA512 },
+        env: { client: 'optional', server: 'required' },
+        downloads: ['https://cdn.modrinth.com/data/gvQqBUqZ/versions/1/lithium.jar'],
+        fileSize: 512000,
+      });
+    });
+
+    it('falls back to unfiltered project versions when strict loader+gameVersion query returns empty', async () => {
+      vi.mocked(modrinthService.getModrinthProjectVersions)
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([
+          {
+            id: 'ver-fallback-1',
+            project_id: 'AANobbMI',
+            author_id: 'user-1',
+            featured: false,
+            name: 'Sodium Fallback',
+            version_number: '0.5.7',
+            game_versions: ['1.20.1'],
+            loaders: ['fabric'],
+            version_type: 'release',
+            date_published: '2026-03-01T00:00:00Z',
+            downloads: 50000,
+            files: [
+              {
+                hashes: { sha1: MOCK_SHA1, sha512: MOCK_SHA512 },
+                url: 'https://cdn.modrinth.com/data/AANobbMI/versions/ver-fallback-1/sodium.jar',
+                filename: 'sodium.jar',
+                primary: true,
+                size: 400000,
+              },
+            ],
+            dependencies: [],
+          },
+        ]);
+
+      const pack = createSampleModpack();
+      pack.mods = [pack.mods[0]];
+
+      const index = await buildModrinthIndex(pack);
+
+      expect(modrinthService.getModrinthProjectVersions).toHaveBeenCalledTimes(2);
+      expect(modrinthService.getModrinthProjectVersions).toHaveBeenNthCalledWith(
+        1,
+        'AANobbMI',
+        'fabric',
+        '1.20.1'
+      );
+      expect(modrinthService.getModrinthProjectVersions).toHaveBeenNthCalledWith(2, 'AANobbMI');
+      expect(index.files[0].path).toBe('mods/sodium.jar');
+    });
+
     it('does not double-encode %2B in Modrinth CDN download URLs', async () => {
       const modrinthCdnUrl =
         'https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar';
@@ -268,6 +343,31 @@ describe('Zip Exporter Service - Manifests & Stream Pipeline', () => {
         required: true,
       });
     });
+
+    it('filters non-numeric CurseForge IDs and defaults author when contributors list is empty', () => {
+      const pack = createSampleModpack();
+      pack.contributors = [];
+      pack.mods = [
+        {
+          id: 'curseforge-invalid',
+          externalModId: 'abc-non-numeric',
+          source: 'curseforge',
+          name: 'Invalid CF Mod',
+          summary: '',
+          downloads: 0,
+          categories: [],
+          loaders: ['forge'],
+          gameVersions: ['1.20.1'],
+          dependencies: [],
+          votes: { yes: [], no: [] },
+          comments: [],
+        } as any,
+      ];
+
+      const manifest = buildCurseForgeManifest(pack);
+      expect(manifest.author).toBe('Collaborative Modpack Maker');
+      expect(manifest.files).toEqual([]);
+    });
   });
 
   describe('exportModpackZip()', () => {
@@ -303,6 +403,45 @@ describe('Zip Exporter Service - Manifests & Stream Pipeline', () => {
       expect(finalBuffer.length).toBeGreaterThan(100);
       expect(finalBuffer[0]).toBe(0x50); // 'P'
       expect(finalBuffer[1]).toBe(0x4b); // 'K'
+    });
+
+    it('streams a CurseForge .zip archive with manifest.json, README.md, and sanitized config overrides', async () => {
+      vi.mocked(modrinthService.getModrinthProjectVersions).mockResolvedValue([]);
+
+      const pack = createSampleModpack();
+      const stream = new PassThrough();
+      const chunks: Buffer[] = [];
+      stream.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
+
+      const headers: Record<string, string> = {};
+      const mockRes = Object.assign(stream, {
+        setHeader: vi.fn((key: string, val: string) => {
+          headers[key] = val;
+        }),
+        status: vi.fn().mockReturnThis(),
+        json: vi.fn().mockReturnThis(),
+        headersSent: false,
+      }) as unknown as Response;
+
+      await exportModpackZip(pack, mockRes, {
+        format: 'curseforge',
+        configOverrides: {
+          '../../sodium-options.json': '{"quality":"fast"}',
+        },
+      });
+
+      const finalBuffer = Buffer.concat(chunks);
+      const archiveText = finalBuffer.toString('latin1');
+
+      expect(headers['Content-Type']).toBe('application/zip');
+      expect(headers['Content-Disposition']).toContain('tech___magic_pack__v1.20.1.zip');
+      expect(finalBuffer[0]).toBe(0x50);
+      expect(finalBuffer[1]).toBe(0x4b);
+      expect(archiveText).toContain('manifest.json');
+      expect(archiveText).toContain('modrinth.index.json');
+      expect(archiveText).toContain('README.md');
+      expect(archiveText).toContain('overrides/config/sodium-options.json');
+      expect(archiveText).not.toContain('../');
     });
   });
 });

@@ -14,7 +14,9 @@
     "build": "npm run build -w server && npm run build -w client",
     "build:server": "npm run build -w server",
     "build:client": "npm run build -w client",
-    "lint": "npm run lint -w client"
+    "lint": "npm run lint -w client",
+    "test": "npm --prefix server test",
+    "test:cd": "node scripts/cd-smoke-test.mjs"
   },
   "devDependencies": {
     "@rolldown/binding-win32-x64-msvc": "^1.3.4",

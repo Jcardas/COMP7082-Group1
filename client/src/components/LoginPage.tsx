@@ -335,8 +335,7 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleForgotPassword}
-                    className="text-xs font-medium transition-colors hover:underline"
-                    style={{ color: '#F99EFF' }}
+                    className="cursor-pointer text-xs font-medium text-[#F99EFF] transition-colors enabled:hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={loadingAction !== null}
                   >
                     {loadingAction === 'forgot-password' ? 'Sending...' : 'Forgot Password?'}
@@ -362,8 +361,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 transition-colors"
-                  style={{ color: '#94A3B8' }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
                   title={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -376,9 +374,9 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={loadingAction !== null || (authMode === 'signup' && !allCriteriaMet)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium text-sm transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed mt-4"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium text-sm transition-all shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-4"
               style={{
-                backgroundColor: '#00A9E9',
+                backgroundColor: '#1E679B',
                 color: '#F8FAFC',
               }}
               onMouseEnter={(e) => {
@@ -387,7 +385,7 @@ export const LoginPage: React.FC = () => {
                 }
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#00A9E9';
+                e.currentTarget.style.backgroundColor = '#1E679B';
               }}
             >
               {loadingAction === authMode ? (
@@ -406,8 +404,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleToggleAuthMode('signup')}
-                  className="font-medium hover:underline transition-colors"
-                  style={{ color: '#F99EFF' }}
+                  className="cursor-pointer font-medium text-[#F99EFF] hover:underline transition-colors"
                 >
                   Sign up
                 </button>
@@ -418,8 +415,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleToggleAuthMode('signin')}
-                  className="font-medium hover:underline transition-colors"
-                  style={{ color: '#F99EFF' }}
+                  className="cursor-pointer font-medium text-[#F99EFF] hover:underline transition-colors"
                 >
                   Log in
                 </button>
@@ -443,15 +439,18 @@ export const LoginPage: React.FC = () => {
           <div className="space-y-3">
             {/* Discord */}
             <button
+              type="button"
               onClick={() => handleOAuthSignIn('discord')}
               disabled={loadingAction !== null}
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl font-medium text-sm transition-all border disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl font-medium text-sm transition-all border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
               style={{
                 backgroundColor: '#161D2F',
                 borderColor: '#24304A',
                 color: '#F8FAFC',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#F99EFF')}
+              onMouseEnter={(e) => {
+                if (loadingAction === null) e.currentTarget.style.borderColor = '#F99EFF';
+              }}
               onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#24304A')}
             >
               {loadingAction === 'discord' ? (
@@ -466,15 +465,18 @@ export const LoginPage: React.FC = () => {
 
             {/* GitHub */}
             <button
+              type="button"
               onClick={() => handleOAuthSignIn('github')}
               disabled={loadingAction !== null}
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl font-medium text-sm transition-all border disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl font-medium text-sm transition-all border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
               style={{
                 backgroundColor: '#161D2F',
                 borderColor: '#24304A',
                 color: '#F8FAFC',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#F99EFF')}
+              onMouseEnter={(e) => {
+                if (loadingAction === null) e.currentTarget.style.borderColor = '#F99EFF';
+              }}
               onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#24304A')}
             >
               {loadingAction === 'github' ? (
@@ -493,15 +495,18 @@ export const LoginPage: React.FC = () => {
 
             {/* Google */}
             <button
+              type="button"
               onClick={() => handleOAuthSignIn('google')}
               disabled={loadingAction !== null}
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl font-medium text-sm transition-all border disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl font-medium text-sm transition-all border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
               style={{
                 backgroundColor: '#161D2F',
                 borderColor: '#24304A',
                 color: '#F8FAFC',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#F99EFF')}
+              onMouseEnter={(e) => {
+                if (loadingAction === null) e.currentTarget.style.borderColor = '#F99EFF';
+              }}
               onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#24304A')}
             >
               {loadingAction === 'google' ? (

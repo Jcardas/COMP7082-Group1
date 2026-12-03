@@ -103,19 +103,23 @@ export function App() {
           auth.isAuthenticated ? (
             <Navigate to={redirectPath} replace />
           ) : (
-            <LoginPage
-              onSuccess={() => {
-                auth.markAuthenticated();
-                void navigate(redirectPath, { replace: true });
-              }}
-            />
+            <LoginPage />
           )
         }
       />
       <Route
         element={
           <ProtectedRoute isAuthenticated={auth.isAuthenticated} isLoading={auth.isLoading}>
-            <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans">
+            <div className="relative min-h-screen overflow-x-hidden bg-[#0B0F19] text-[#F8FAFC] flex flex-col font-sans">
+              {/* Decorative Gaming Glows matching LoginPage */}
+              <div
+                className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[700px] h-[500px] rounded-full blur-3xl"
+                style={{ backgroundColor: 'rgba(249, 158, 255, 0.08)' }}
+              />
+              <div
+                className="pointer-events-none fixed bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-[500px] h-[500px] rounded-full blur-3xl"
+                style={{ backgroundColor: 'rgba(0, 169, 233, 0.06)' }}
+              />
               <Navbar
                 activeTab={pathToTab(location.pathname)}
                 onTabChange={(tab) => void navigate(TAB_ROUTES[tab])}
@@ -123,14 +127,12 @@ export function App() {
                 isAuthenticated={auth.isAuthenticated}
                 activeModpackId={lastModpackId || undefined}
                 activeModpackTitle={lastModpackTitle || undefined}
-                canGoBack={location.pathname !== '/'}
-                onGoBack={() => void navigate(-1)}
                 onOpenActiveModpack={() => {
                   if (lastModpackId) void navigate(`/modpack/${lastModpackId}`);
                 }}
                 onSignOut={() => void handleSignOut()}
               />
-              <main className="mx-auto flex-1 w-full max-w-7xl px-4 py-6 space-y-6">
+              <main className="relative z-10 mx-auto flex-1 w-full max-w-7xl px-4 py-6 space-y-6">
                 <Outlet />
               </main>
             </div>
