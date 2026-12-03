@@ -36,8 +36,17 @@ jobs:
       - name: Run server tests
         run: npm --prefix server test
 
+      - name: Run CD production smoke test
+        run: npm run test:cd
+
       - name: Upload client build artifact
         uses: actions/upload-artifact@v4
         with:
           name: client-dist
           path: client/dist
+
+      - name: Upload server build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-dist
+          path: server/dist
